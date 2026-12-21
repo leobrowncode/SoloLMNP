@@ -3,3 +3,4 @@
 *.jpg binary
 *.pdf binary
 golden/**/fec-*.txt -text
+public/exemples/*.csv -text
