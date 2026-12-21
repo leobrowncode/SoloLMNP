@@ -1,31 +1,34 @@
-# SoloLMNP v1
+# SoloLMNP v2
 
 Contrat produit. Une demande hors de cette page est refusée. Léo est le seul arbitre.
 
 ## Promesse
 
-Liasse LMNP à l'impôt sur le revenu, réel simplifié, exercice civil (premier exercice partiel possible) : feuille de recopie dans l'ordre des écrans EFI, PDF, montants 2042-C-PRO, état de suivi des amortissements non déduits (article 39 C), FEC et description. Pas de télétransmission. L'outil calcule, l'utilisateur signe. Aucun libellé « conforme » ou « certifié ».
+Un bien LMNP au réel simplifié, une colocation meublée à Mérignac, tenu en ligne exercice par exercice à partir de 2026. L'outil calcule la liasse et le FEC, l'utilisateur recopie et signe. Aucun envoi à l'administration, aucun libellé « certifié ».
 
-En local : une commande, aucun secret. En ligne, à la demande de Léo : le même parcours sur Vercel, derrière Neon Auth, un dossier par compte.
+Application web Next.js hébergée sur Vercel, base Neon Postgres, un seul utilisateur autorisé par variable d'environnement. Pas de version locale à installer : `npm run dev` sert uniquement au développement, sur un dossier de démonstration en mémoire.
 
-## Dans la v1
+## Dans la v2
 
-LMNP, 1 à 3 logements meublés longue durée, plusieurs biens, composants, mobilier, prorata en jours, emprunt (capital, intérêts, assurance), plafonnement 39 C, déficits LMNP 10 ans par année d'origine, continuité N vers N+1. Formulaires : 2031, 2031-bis, 2033-A, 2033-B, 2033-C, 2033-D (cadre II mentionné néant), 2033-E, 2042-C-PRO, FEC. Dossier source YAML + CSV, justificatifs joints au dossier. Écritures dérivées, centimes entiers, partie double. Une OD justifiée peut venir d'un fichier. Trois états : Brouillon, Vérifié par l'utilisateur, Déclaré.
+1. Paramètres : bien, adresse, SIRET (SIREN contrôlé par clé de Luhn), régime réel simplifié, dates d'exercice, reports d'ouverture (amortissements 39 C non déduits par année d'origine, déficits LMNP des dix années précédentes, immobilisations existantes et leur cumul d'amortissement, soldes de banque, d'emprunt et de dépôts de garantie).
+2. Transactions : saisie manuelle, import CSV bancaire (détection de l'encodage et du séparateur, association des colonnes, aperçu, doublons écartés, catégorisation par règles modifiable ligne par ligne), ventilation d'une ligne (échéance de prêt en capital, intérêts, assurance).
+3. Immobilisations : ventilation d'une acquisition en composants (terrain, gros oeuvre, façade et toiture, équipements techniques, agencements, mobilier) avec quotes-parts et durées par défaut modifiables, amortissement linéaire au prorata des jours, plan d'amortissement.
+4. Moteur fiscal pur et testé : plafond de l'article 39 C, report illimité des amortissements non déduits, déficits LMNP reportables dix ans par année d'origine, suivi du seuil LMP de 23 000 EUR de recettes, contrôles de cohérence (bilan équilibré, écritures équilibrées, lignes à catégoriser).
+5. Liasse : 2031, 2033-A, 2033-B, 2033-C, 2033-D et aide à la saisie 2042-C-PRO, chaque case reliée à ses comptes. Le millésime 2026 n'étant pas publié, les numéros de cases sont ceux de la liasse 2025, ce que signale une info-bulle.
+6. Export : FEC (18 zones, UTF-8, tabulation, numérotation continue et chronologique, chaque écriture équilibrée, nom `<SIREN>FEC<AAAAMMJJ>.txt`) avec sa notice descriptive et son empreinte SHA-256, liasse en CSV, sauvegarde JSON du dossier.
+7. Exercices : passage à l'exercice suivant avec reprise des reports. États Brouillon, Vérifié, Déclaré.
 
-Hébergement, demandé par Léo : projet Vercel `sololmnp` (production https://sololmnp.vercel.app) et Neon Auth (Better Auth, e-mail et Google, liste `ALLOWED_EMAILS`). Chaque compte autorisé ne voit que son dossier. Hors ligne, le dossier reste des fichiers locaux. Sur Vercel, YAML, CSV, justificatifs et sorties sont dans le Blob privé. FEC, PDF et ZIP se téléchargent. `AUTH_MODE=local` ouvre le dossier sans secret. Il est refusé en production et sur Vercel.
+## Hors v2
 
-## Hors v1
-
-LMP, micro-BIC, location nue, SCI, TVA, cession, plus-value (alerte seulement), télétransmission EDI, éditeur de journal libre, corrections structurantes, réouverture motivée, sauvegarde et restauration, Google Sheets, OCR, mobile-first. Postgres comme base du dossier v1. Millésime 2027 et dépôt réel : hors de ce chantier.
+Coffre de justificatifs PDF, gestion des locataires et des quittances, télétransmission EDI, plusieurs biens, LMP, micro-BIC, TVA, cession et plus-value, multi-utilisateur.
 
 ## Critères
 
-CA1 à CA6 : trois dossiers de référence, FEC, bilan équilibré, continuité, chaque case reliée à ses comptes et écritures. CA7 : une commande, zéro secret (`python scripts/start_v1.py`). CA8 : saisie d'une année par Léo (jalon J4, parcours `/v1`). CA9 : le même parcours en ligne, un compte hors liste est refusé, un autre compte ne voit pas le dossier.
-
-## États
-
-Brouillon : calcul de travail. Vérifié par l'utilisateur : registre de cases du millésime chargé, golden tests verts en CI, case « j'ai relu les cases contre la notice ». Déclaré : date de dépôt et accusé EFI, sorties figées avec empreinte SHA-256. Le verrou `validation.json` n'est plus la porte de la v1.
+- Le moteur TypeScript retrouve au centime les sorties figées du moteur Python v1 (`golden/`).
+- Le FEC produit passe le validateur intégré et les tests automatisés.
+- `npm run lint`, `npm run typecheck`, `npm test` et `npm run build` sont verts en CI.
+- En production sans base, ou avec une base mais sans les trois variables d'authentification, l'application refuse de servir (503). Seule la démo en mémoire s'ouvre sans connexion.
 
 ## Règle de travail
 
-Ne pas modifier le mapping fiscal (`fiscal/*/forms/`) sans un golden test qui prouve le changement. Réduire le code existant, ne pas le réécrire : moteur 39 C, FEC, liasse, mappings 2025, plan de comptes, composants, emprunt.
+Ne pas modifier `fiscal/*/forms/` ni les dossiers `golden/` sans un golden test qui prouve le changement.

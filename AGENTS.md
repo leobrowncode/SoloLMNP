@@ -1,32 +1,40 @@
 # AGENTS.md
 
 ## Contrat
-- `SPEC.md` est le périmètre v1. Hors spec = refus. Léo est le seul arbitre.
-- Ne pas modifier `fiscal/*/forms/` sans golden test qui prouve le changement.
-- Réduire, ne pas réécrire : moteur fiscal, FEC, liasse, mappings 2025, plan de comptes, composants, emprunt.
+- `SPEC.md` est le périmètre v2. Hors spec = refus. Léo est le seul arbitre.
+- Ne pas modifier `fiscal/*/forms/` ni `golden/` sans golden test qui prouve le changement.
+- Aucun code copié d'OpenLMNP (AGPL) ni de LMNP.ai. Jamais de secret en dur.
 
-## Stack v1
-- Python 3.12, `lmnp_core` (calcul sans base), API FastAPI, CLI `python scripts/lmnp.py`.
-- Dossier YAML + CSV. Blob privé Vercel en ligne. Auth Neon (`ALLOWED_EMAILS`). Legacy sous `/legacy`.
-- Montants en centimes entiers. `AUTH_MODE=local` seulement hors production et hors Vercel.
+## Stack v2
+- Next.js 16 App Router, TypeScript strict, Tailwind v4, IBM Plex Sans/Mono (jamais Inter).
+- Drizzle ORM + Neon Postgres. Sans `DATABASE_URL` hors production : PGlite en mémoire, dossier démo.
+- Auth mono-utilisateur : `AUTH_EMAIL`, `AUTH_PASSWORD_HASH` (scrypt), `AUTH_SECRET`, cookie HMAC.
+- Montants en centimes entiers (`Cents`), arrondi au demi supérieur en BigInt.
 
 ## Commandes
-- v1 : `python scripts/lmnp.py build <dossier>` et `serve` (127.0.0.1). Saisie : `scripts/start_v1.py` (`/v1`).
-- En ligne : Vercel, `asgi.py`, `scripts/vercel_build.py`. Golden : `pytest lmnp_core/tests`. Legacy : `make check`.
+- `npm run dev` (démo), `npm run build`, `npm run lint`, `npm run typecheck`, `npm test`.
+- `npm run db:generate` (migration Drizzle), `npm run db:migrate`, `npm run auth:hash` (demande le mot de passe).
+- `npm run screenshots` : Playwright sur un build de production, captures dans `e2e/captures/`.
+- Vercel : `vercel.json` lance `npm run vercel-build` (migrations puis `next build`).
 
 ## Carte
-- `lmnp_core/` : dossier, fiscal, FEC, liasse, API, dépôt. `golden/`, `fiscal/`. `backend/` : moteur, auth, Blob. `frontend/` : `/v1` et `/legacy`.
+- `src/lib/engine/` : moteur fiscal pur (39 C, déficits, amortissements, écritures, liasse, FEC). Aucun import DB.
+- `src/lib/csv/` : import bancaire, `src/lib/db/` : schéma et client, `src/lib/demo/` : dossier Mérignac 2026.
+- `src/lib/auth/` : session et mot de passe. `src/proxy.ts` : garde des routes.
+- `src/app/(app)/` : écrans, `src/app/actions/` : server actions, `src/app/api/` : exports.
+- `golden/` : oracle Python v1 figé. `fiscal/` : sources des cases 2025. `drizzle/` : migrations SQL.
+- `tests/` : Vitest. `e2e/` : Playwright. `docs/ARCHITECTURE.md` : schémas Mermaid.
 
 ## Conventions
-- `lmnp_core` appelle le domaine pur, pas `app.services`. États : Brouillon, Vérifié, Déclaré. Pas de verrou `validation.json` sur v1.
+- Le moteur reçoit un `YearInput` et rend tout : jamais d'écriture stockée, tout est dérivé.
+- États : Brouillon, Vérifié, Déclaré. Formulaires client : `submitAction` (garde la saisie en erreur).
+- Zéro texte explicatif affiché : explications dans `InfoTip` (i). Ni tiret cadratin ni demi-cadratin.
 
 ## Messages de commit
 - PR brouillon avant le premier push; objet `#<numero> <type>:`; corps `Nouvelles fonctionnalités produit :` ou `aucune` + `Technique :`. Voir `.cursor/rules/commits-numero-pr.mdc`.
 
 ## Pièges connus
-- Cases 2025 depuis PDF archivés. `validation.json` : verrou legacy, ignoré en v1. JWT Neon : `iss`/`aud` sans `/neondb/auth`.
-- Test Compta Demat : le validateur rejoue les règles, n'appelle pas l'outil Windows. Neon preview : 10 branches max.
-- Importer `app.services` depuis `lmnp_core` est interdit.
-
-## Méthode
-- Lire `SPEC.md` et ce fichier; mettre à jour une ligne ici si besoin (max 40 lignes).
+- `next dev` réécrit AGENTS.md sauf `agentRules: false` et `experimental.agentUpgrade: false` dans `next.config.ts`.
+- Hash scrypt séparé par `:` : un `$` casse le dotenv-expand de Next.
+- `<form action>` de React 19 vide les champs après l'action : passer par `submitAction`.
+- Cases 2026 = nomenclature 2025 (millésime non publié). FEC de référence en CR LF (`.gitattributes`).
