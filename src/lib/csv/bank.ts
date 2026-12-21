@@ -94,7 +94,7 @@ export function readBankText(text: string, encoding: Encoding = "utf-8"): BankTa
   const all = parseCsv(text, separator);
   const headerIndex = findHeader(all);
   const headers = headerIndex >= 0 ? all[headerIndex]! : (all[0] ?? []).map((_, index) => `Colonne ${index + 1}`);
-  const rows = all.slice(headerIndex + 1);
+  const rows = all.slice(headerIndex + 1).filter((cells) => cells.some((cell) => cell.trim() !== ""));
   return { encoding, separator, headerIndex, headers, rows };
 }
 
@@ -124,6 +124,20 @@ export function mapRows(table: BankTable, mapping: ColumnMapping): BankRow[] {
 export interface ExistingLine {
   date: string;
   amount: Cents;
+}
+
+/** Lignes telles qu'elles figurent sur le relevé : une ligne ventilée compte une seule fois, pour son montant d'origine. */
+export function bankLines(rows: readonly { date: string; amount: Cents; groupId: string | null; sourceAmount: Cents | null }[]): ExistingLine[] {
+  const seen = new Set<string>();
+  const lines: ExistingLine[] = [];
+  for (const row of rows) {
+    if (row.groupId) {
+      if (seen.has(row.groupId)) continue;
+      seen.add(row.groupId);
+      lines.push({ date: row.date, amount: row.sourceAmount ?? row.amount });
+    } else lines.push({ date: row.date, amount: row.amount });
+  }
+  return lines;
 }
 
 /**
