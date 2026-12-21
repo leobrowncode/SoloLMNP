@@ -310,7 +310,11 @@ export function nextYearInput(result: YearResult, next: { year: number; start: s
     end: next.end,
     activityStart: result.input.activityStart,
     opening: result.closing,
-    assets: result.input.assets,
+    assets: result.input.assets.map((asset) =>
+      asset.priorDepreciation === null || asset.priorDepreciation === undefined
+        ? asset
+        : { ...asset, priorDepreciation: priorDepreciation(asset, result.input.start) + assetDotation(asset, result.input.start, result.input.end) },
+    ),
     transactions: next.transactions,
     carry: { depreciation: result.depreciationStocksClosing, deficits: result.taxLossStocksClosing },
   };
