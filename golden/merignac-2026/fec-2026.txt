@@ -1,0 +1,273 @@
+JournalCode	JournalLib	EcritureNum	EcritureDate	CompteNum	CompteLib	CompAuxNum	CompAuxLib	PieceRef	PieceDate	EcritureLib	Debit	Credit	EcritureLet	DateLet	ValidDate	Montantdevise	Idevise
+AN	A-nouveaux	1	20260101	108000	Compte de l’exploitant			AN	20260101	A-nouveaux	0,00	47634,41			20260101		
+AN	A-nouveaux	1	20260101	164000	Emprunts auprès des établissements de crédit			AN	20260101	A-nouveaux	0,00	242164,38			20260101		
+AN	A-nouveaux	1	20260101	211000	Terrains			AN	20260101	A-nouveaux	40200,00	0,00			20260101		
+AN	A-nouveaux	1	20260101	213000	Constructions			AN	20260101	A-nouveaux	98960,00	0,00			20260101		
+AN	A-nouveaux	1	20260101	213500	Installations générales des constructions			AN	20260101	A-nouveaux	148440,00	0,00			20260101		
+AN	A-nouveaux	1	20260101	218400	Mobilier			AN	20260101	A-nouveaux	9800,00	0,00			20260101		
+AN	A-nouveaux	1	20260101	281300	Amortissements des constructions			AN	20260101	A-nouveaux	0,00	3298,67			20260101		
+AN	A-nouveaux	1	20260101	281350	Amortissements des installations générales			AN	20260101	A-nouveaux	0,00	10666,31			20260101		
+AN	A-nouveaux	1	20260101	281840	Amortissements du mobilier			AN	20260101	A-nouveaux	0,00	1867,21			20260101		
+AN	A-nouveaux	1	20260101	512000	Banques			AN	20260101	A-nouveaux	8230,98	0,00			20260101		
+AC	Achats	2	20260102	614000	Charges de copropriété			COPRO-2026-T1	20260102	Appel de fonds copropriete T1	425,00	0,00			20260102		
+AC	Achats	2	20260102	512000	Banques			COPRO-2026-T1	20260102	Appel de fonds copropriete T1	0,00	425,00			20260102		
+VE	Ventes	3	20260103	706000	Prestations de services			LOY-2026-01-C1	20260103	Loyer 01/2026 Chambre 1	0,00	595,00			20260103		
+VE	Ventes	3	20260103	512000	Banques			LOY-2026-01-C1	20260103	Loyer 01/2026 Chambre 1	595,00	0,00			20260103		
+VE	Ventes	4	20260103	706000	Prestations de services			LOY-2026-01-C2	20260103	Loyer 01/2026 Chambre 2	0,00	595,00			20260103		
+VE	Ventes	4	20260103	512000	Banques			LOY-2026-01-C2	20260103	Loyer 01/2026 Chambre 2	595,00	0,00			20260103		
+VE	Ventes	5	20260103	706000	Prestations de services			LOY-2026-01-C3	20260103	Loyer 01/2026 Chambre 3	0,00	595,00			20260103		
+VE	Ventes	5	20260103	512000	Banques			LOY-2026-01-C3	20260103	Loyer 01/2026 Chambre 3	595,00	0,00			20260103		
+BQ	Banque	6	20260105	164000	Emprunts auprès des établissements de crédit			PRET-2026-01	20260105	Echeance pret 01/2026 capital	535,18	0,00			20260105		
+BQ	Banque	6	20260105	512000	Banques			PRET-2026-01	20260105	Echeance pret 01/2026 capital	0,00	535,18			20260105		
+AC	Achats	7	20260105	661000	Charges d’intérêts			PRET-2026-01	20260105	Echeance pret 01/2026 interets	736,58	0,00			20260105		
+AC	Achats	7	20260105	512000	Banques			PRET-2026-01	20260105	Echeance pret 01/2026 interets	0,00	736,58			20260105		
+AC	Achats	8	20260105	616000	Primes d’assurances			PRET-2026-01	20260105	Echeance pret 01/2026 assurance	20,83	0,00			20260105		
+AC	Achats	8	20260105	512000	Banques			PRET-2026-01	20260105	Echeance pret 01/2026 assurance	0,00	20,83			20260105		
+AC	Achats	9	20260108	626000	626000			BOX-2026-01	20260108	Internet fibre 01/2026	29,99	0,00			20260108		
+AC	Achats	9	20260108	512000	Banques			BOX-2026-01	20260108	Internet fibre 01/2026	0,00	29,99			20260108		
+AC	Achats	10	20260110	616000	Primes d’assurances			PNO-2026	20260110	Assurance PNO 2026	234,00	0,00			20260110		
+AC	Achats	10	20260110	512000	Banques			PNO-2026	20260110	Assurance PNO 2026	0,00	234,00			20260110		
+AC	Achats	11	20260112	606100	606100			EDF-2026-01	20260112	Electricite 01/2026	142,00	0,00			20260112		
+AC	Achats	11	20260112	512000	Banques			EDF-2026-01	20260112	Electricite 01/2026	0,00	142,00			20260112		
+AC	Achats	12	20260128	627000	Services bancaires et assimilés			BQ-2026-01	20260128	Frais tenue de compte 01/2026	8,00	0,00			20260128		
+AC	Achats	12	20260128	512000	Banques			BQ-2026-01	20260128	Frais tenue de compte 01/2026	0,00	8,00			20260128		
+VE	Ventes	13	20260203	706000	Prestations de services			LOY-2026-02-C1	20260203	Loyer 02/2026 Chambre 1	0,00	595,00			20260203		
+VE	Ventes	13	20260203	512000	Banques			LOY-2026-02-C1	20260203	Loyer 02/2026 Chambre 1	595,00	0,00			20260203		
+VE	Ventes	14	20260203	706000	Prestations de services			LOY-2026-02-C2	20260203	Loyer 02/2026 Chambre 2	0,00	595,00			20260203		
+VE	Ventes	14	20260203	512000	Banques			LOY-2026-02-C2	20260203	Loyer 02/2026 Chambre 2	595,00	0,00			20260203		
+VE	Ventes	15	20260203	706000	Prestations de services			LOY-2026-02-C3	20260203	Loyer 02/2026 Chambre 3	0,00	595,00			20260203		
+VE	Ventes	15	20260203	512000	Banques			LOY-2026-02-C3	20260203	Loyer 02/2026 Chambre 3	595,00	0,00			20260203		
+BQ	Banque	16	20260205	164000	Emprunts auprès des établissements de crédit			PRET-2026-02	20260205	Echeance pret 02/2026 capital	536,80	0,00			20260205		
+BQ	Banque	16	20260205	512000	Banques			PRET-2026-02	20260205	Echeance pret 02/2026 capital	0,00	536,80			20260205		
+AC	Achats	17	20260205	661000	Charges d’intérêts			PRET-2026-02	20260205	Echeance pret 02/2026 interets	734,96	0,00			20260205		
+AC	Achats	17	20260205	512000	Banques			PRET-2026-02	20260205	Echeance pret 02/2026 interets	0,00	734,96			20260205		
+AC	Achats	18	20260205	616000	Primes d’assurances			PRET-2026-02	20260205	Echeance pret 02/2026 assurance	20,83	0,00			20260205		
+AC	Achats	18	20260205	512000	Banques			PRET-2026-02	20260205	Echeance pret 02/2026 assurance	0,00	20,83			20260205		
+AC	Achats	19	20260208	626000	626000			BOX-2026-02	20260208	Internet fibre 02/2026	29,99	0,00			20260208		
+AC	Achats	19	20260208	512000	Banques			BOX-2026-02	20260208	Internet fibre 02/2026	0,00	29,99			20260208		
+AC	Achats	20	20260212	606100	606100			EDF-2026-02	20260212	Electricite 02/2026	142,00	0,00			20260212		
+AC	Achats	20	20260212	512000	Banques			EDF-2026-02	20260212	Electricite 02/2026	0,00	142,00			20260212		
+AC	Achats	21	20260220	622600	622600			CGA-2026	20260220	Logiciel comptable	99,00	0,00			20260220		
+AC	Achats	21	20260220	512000	Banques			CGA-2026	20260220	Logiciel comptable	0,00	99,00			20260220		
+AC	Achats	22	20260228	627000	Services bancaires et assimilés			BQ-2026-02	20260228	Frais tenue de compte 02/2026	8,00	0,00			20260228		
+AC	Achats	22	20260228	512000	Banques			BQ-2026-02	20260228	Frais tenue de compte 02/2026	0,00	8,00			20260228		
+VE	Ventes	23	20260303	706000	Prestations de services			LOY-2026-03-C1	20260303	Loyer 03/2026 Chambre 1	0,00	595,00			20260303		
+VE	Ventes	23	20260303	512000	Banques			LOY-2026-03-C1	20260303	Loyer 03/2026 Chambre 1	595,00	0,00			20260303		
+VE	Ventes	24	20260303	706000	Prestations de services			LOY-2026-03-C2	20260303	Loyer 03/2026 Chambre 2	0,00	595,00			20260303		
+VE	Ventes	24	20260303	512000	Banques			LOY-2026-03-C2	20260303	Loyer 03/2026 Chambre 2	595,00	0,00			20260303		
+VE	Ventes	25	20260303	706000	Prestations de services			LOY-2026-03-C3	20260303	Loyer 03/2026 Chambre 3	0,00	595,00			20260303		
+VE	Ventes	25	20260303	512000	Banques			LOY-2026-03-C3	20260303	Loyer 03/2026 Chambre 3	595,00	0,00			20260303		
+BQ	Banque	26	20260305	164000	Emprunts auprès des établissements de crédit			PRET-2026-03	20260305	Echeance pret 03/2026 capital	538,44	0,00			20260305		
+BQ	Banque	26	20260305	512000	Banques			PRET-2026-03	20260305	Echeance pret 03/2026 capital	0,00	538,44			20260305		
+AC	Achats	27	20260305	661000	Charges d’intérêts			PRET-2026-03	20260305	Echeance pret 03/2026 interets	733,32	0,00			20260305		
+AC	Achats	27	20260305	512000	Banques			PRET-2026-03	20260305	Echeance pret 03/2026 interets	0,00	733,32			20260305		
+AC	Achats	28	20260305	616000	Primes d’assurances			PRET-2026-03	20260305	Echeance pret 03/2026 assurance	20,83	0,00			20260305		
+AC	Achats	28	20260305	512000	Banques			PRET-2026-03	20260305	Echeance pret 03/2026 assurance	0,00	20,83			20260305		
+AC	Achats	29	20260308	626000	626000			BOX-2026-03	20260308	Internet fibre 03/2026	29,99	0,00			20260308		
+AC	Achats	29	20260308	512000	Banques			BOX-2026-03	20260308	Internet fibre 03/2026	0,00	29,99			20260308		
+AC	Achats	30	20260309	606300	606300			DARTY-2026	20260309	Aspirateur et petit electromenager	189,00	0,00			20260309		
+AC	Achats	30	20260309	512000	Banques			DARTY-2026	20260309	Aspirateur et petit electromenager	0,00	189,00			20260309		
+AC	Achats	31	20260312	606100	606100			EDF-2026-03	20260312	Electricite 03/2026	95,00	0,00			20260312		
+AC	Achats	31	20260312	512000	Banques			EDF-2026-03	20260312	Electricite 03/2026	0,00	95,00			20260312		
+AC	Achats	32	20260318	606100	606100			EAU-2026-T1	20260318	Eau T1 2026	84,50	0,00			20260318		
+AC	Achats	32	20260318	512000	Banques			EAU-2026-T1	20260318	Eau T1 2026	0,00	84,50			20260318		
+AC	Achats	33	20260328	627000	Services bancaires et assimilés			BQ-2026-03	20260328	Frais tenue de compte 03/2026	8,00	0,00			20260328		
+AC	Achats	33	20260328	512000	Banques			BQ-2026-03	20260328	Frais tenue de compte 03/2026	0,00	8,00			20260328		
+AC	Achats	34	20260402	614000	Charges de copropriété			COPRO-2026-T2	20260402	Appel de fonds copropriete T2	425,00	0,00			20260402		
+AC	Achats	34	20260402	512000	Banques			COPRO-2026-T2	20260402	Appel de fonds copropriete T2	0,00	425,00			20260402		
+VE	Ventes	35	20260403	706000	Prestations de services			LOY-2026-04-C1	20260403	Loyer 04/2026 Chambre 1	0,00	595,00			20260403		
+VE	Ventes	35	20260403	512000	Banques			LOY-2026-04-C1	20260403	Loyer 04/2026 Chambre 1	595,00	0,00			20260403		
+VE	Ventes	36	20260403	706000	Prestations de services			LOY-2026-04-C2	20260403	Loyer 04/2026 Chambre 2	0,00	595,00			20260403		
+VE	Ventes	36	20260403	512000	Banques			LOY-2026-04-C2	20260403	Loyer 04/2026 Chambre 2	595,00	0,00			20260403		
+VE	Ventes	37	20260403	706000	Prestations de services			LOY-2026-04-C3	20260403	Loyer 04/2026 Chambre 3	0,00	595,00			20260403		
+VE	Ventes	37	20260403	512000	Banques			LOY-2026-04-C3	20260403	Loyer 04/2026 Chambre 3	595,00	0,00			20260403		
+BQ	Banque	38	20260405	164000	Emprunts auprès des établissements de crédit			PRET-2026-04	20260405	Echeance pret 04/2026 capital	540,08	0,00			20260405		
+BQ	Banque	38	20260405	512000	Banques			PRET-2026-04	20260405	Echeance pret 04/2026 capital	0,00	540,08			20260405		
+AC	Achats	39	20260405	661000	Charges d’intérêts			PRET-2026-04	20260405	Echeance pret 04/2026 interets	731,68	0,00			20260405		
+AC	Achats	39	20260405	512000	Banques			PRET-2026-04	20260405	Echeance pret 04/2026 interets	0,00	731,68			20260405		
+AC	Achats	40	20260405	616000	Primes d’assurances			PRET-2026-04	20260405	Echeance pret 04/2026 assurance	20,83	0,00			20260405		
+AC	Achats	40	20260405	512000	Banques			PRET-2026-04	20260405	Echeance pret 04/2026 assurance	0,00	20,83			20260405		
+AC	Achats	41	20260408	626000	626000			BOX-2026-04	20260408	Internet fibre 04/2026	29,99	0,00			20260408		
+AC	Achats	41	20260408	512000	Banques			BOX-2026-04	20260408	Internet fibre 04/2026	0,00	29,99			20260408		
+AC	Achats	42	20260412	606100	606100			EDF-2026-04	20260412	Electricite 04/2026	95,00	0,00			20260412		
+AC	Achats	42	20260412	512000	Banques			EDF-2026-04	20260412	Electricite 04/2026	0,00	95,00			20260412		
+AC	Achats	43	20260428	627000	Services bancaires et assimilés			BQ-2026-04	20260428	Frais tenue de compte 04/2026	8,00	0,00			20260428		
+AC	Achats	43	20260428	512000	Banques			BQ-2026-04	20260428	Frais tenue de compte 04/2026	0,00	8,00			20260428		
+VE	Ventes	44	20260503	706000	Prestations de services			LOY-2026-05-C1	20260503	Loyer 05/2026 Chambre 1	0,00	595,00			20260503		
+VE	Ventes	44	20260503	512000	Banques			LOY-2026-05-C1	20260503	Loyer 05/2026 Chambre 1	595,00	0,00			20260503		
+VE	Ventes	45	20260503	706000	Prestations de services			LOY-2026-05-C2	20260503	Loyer 05/2026 Chambre 2	0,00	595,00			20260503		
+VE	Ventes	45	20260503	512000	Banques			LOY-2026-05-C2	20260503	Loyer 05/2026 Chambre 2	595,00	0,00			20260503		
+VE	Ventes	46	20260503	706000	Prestations de services			LOY-2026-05-C3	20260503	Loyer 05/2026 Chambre 3	0,00	595,00			20260503		
+VE	Ventes	46	20260503	512000	Banques			LOY-2026-05-C3	20260503	Loyer 05/2026 Chambre 3	595,00	0,00			20260503		
+BQ	Banque	47	20260505	164000	Emprunts auprès des établissements de crédit			PRET-2026-05	20260505	Echeance pret 05/2026 capital	541,72	0,00			20260505		
+BQ	Banque	47	20260505	512000	Banques			PRET-2026-05	20260505	Echeance pret 05/2026 capital	0,00	541,72			20260505		
+AC	Achats	48	20260505	661000	Charges d’intérêts			PRET-2026-05	20260505	Echeance pret 05/2026 interets	730,04	0,00			20260505		
+AC	Achats	48	20260505	512000	Banques			PRET-2026-05	20260505	Echeance pret 05/2026 interets	0,00	730,04			20260505		
+AC	Achats	49	20260505	616000	Primes d’assurances			PRET-2026-05	20260505	Echeance pret 05/2026 assurance	20,83	0,00			20260505		
+AC	Achats	49	20260505	512000	Banques			PRET-2026-05	20260505	Echeance pret 05/2026 assurance	0,00	20,83			20260505		
+AC	Achats	50	20260508	626000	626000			BOX-2026-05	20260508	Internet fibre 05/2026	29,99	0,00			20260508		
+AC	Achats	50	20260508	512000	Banques			BOX-2026-05	20260508	Internet fibre 05/2026	0,00	29,99			20260508		
+AC	Achats	51	20260512	606100	606100			EDF-2026-05	20260512	Electricite 05/2026	95,00	0,00			20260512		
+AC	Achats	51	20260512	512000	Banques			EDF-2026-05	20260512	Electricite 05/2026	0,00	95,00			20260512		
+AC	Achats	52	20260514	615200	615200			PLOMB-2026	20260514	Remplacement mitigeur cuisine	220,00	0,00			20260514		
+AC	Achats	52	20260514	512000	Banques			PLOMB-2026	20260514	Remplacement mitigeur cuisine	0,00	220,00			20260514		
+AC	Achats	53	20260528	627000	Services bancaires et assimilés			BQ-2026-05	20260528	Frais tenue de compte 05/2026	8,00	0,00			20260528		
+AC	Achats	53	20260528	512000	Banques			BQ-2026-05	20260528	Frais tenue de compte 05/2026	0,00	8,00			20260528		
+VE	Ventes	54	20260603	706000	Prestations de services			LOY-2026-06-C1	20260603	Loyer 06/2026 Chambre 1	0,00	595,00			20260603		
+VE	Ventes	54	20260603	512000	Banques			LOY-2026-06-C1	20260603	Loyer 06/2026 Chambre 1	595,00	0,00			20260603		
+VE	Ventes	55	20260603	706000	Prestations de services			LOY-2026-06-C2	20260603	Loyer 06/2026 Chambre 2	0,00	595,00			20260603		
+VE	Ventes	55	20260603	512000	Banques			LOY-2026-06-C2	20260603	Loyer 06/2026 Chambre 2	595,00	0,00			20260603		
+VE	Ventes	56	20260603	706000	Prestations de services			LOY-2026-06-C3	20260603	Loyer 06/2026 Chambre 3	0,00	595,00			20260603		
+VE	Ventes	56	20260603	512000	Banques			LOY-2026-06-C3	20260603	Loyer 06/2026 Chambre 3	595,00	0,00			20260603		
+BQ	Banque	57	20260605	164000	Emprunts auprès des établissements de crédit			PRET-2026-06	20260605	Echeance pret 06/2026 capital	543,37	0,00			20260605		
+BQ	Banque	57	20260605	512000	Banques			PRET-2026-06	20260605	Echeance pret 06/2026 capital	0,00	543,37			20260605		
+AC	Achats	58	20260605	661000	Charges d’intérêts			PRET-2026-06	20260605	Echeance pret 06/2026 interets	728,39	0,00			20260605		
+AC	Achats	58	20260605	512000	Banques			PRET-2026-06	20260605	Echeance pret 06/2026 interets	0,00	728,39			20260605		
+AC	Achats	59	20260605	616000	Primes d’assurances			PRET-2026-06	20260605	Echeance pret 06/2026 assurance	20,83	0,00			20260605		
+AC	Achats	59	20260605	512000	Banques			PRET-2026-06	20260605	Echeance pret 06/2026 assurance	0,00	20,83			20260605		
+AC	Achats	60	20260608	626000	626000			BOX-2026-06	20260608	Internet fibre 06/2026	29,99	0,00			20260608		
+AC	Achats	60	20260608	512000	Banques			BOX-2026-06	20260608	Internet fibre 06/2026	0,00	29,99			20260608		
+AC	Achats	61	20260612	606100	606100			EDF-2026-06	20260612	Electricite 06/2026	95,00	0,00			20260612		
+AC	Achats	61	20260612	512000	Banques			EDF-2026-06	20260612	Electricite 06/2026	0,00	95,00			20260612		
+AC	Achats	62	20260618	606100	606100			EAU-2026-T2	20260618	Eau T2 2026	84,50	0,00			20260618		
+AC	Achats	62	20260618	512000	Banques			EAU-2026-T2	20260618	Eau T2 2026	0,00	84,50			20260618		
+AC	Achats	63	20260628	627000	Services bancaires et assimilés			BQ-2026-06	20260628	Frais tenue de compte 06/2026	8,00	0,00			20260628		
+AC	Achats	63	20260628	512000	Banques			BQ-2026-06	20260628	Frais tenue de compte 06/2026	0,00	8,00			20260628		
+AC	Achats	64	20260702	614000	Charges de copropriété			COPRO-2026-T3	20260702	Appel de fonds copropriete T3	425,00	0,00			20260702		
+AC	Achats	64	20260702	512000	Banques			COPRO-2026-T3	20260702	Appel de fonds copropriete T3	0,00	425,00			20260702		
+VE	Ventes	65	20260703	706000	Prestations de services			LOY-2026-07-C1	20260703	Loyer 07/2026 Chambre 1	0,00	595,00			20260703		
+VE	Ventes	65	20260703	512000	Banques			LOY-2026-07-C1	20260703	Loyer 07/2026 Chambre 1	595,00	0,00			20260703		
+VE	Ventes	66	20260703	706000	Prestations de services			LOY-2026-07-C2	20260703	Loyer 07/2026 Chambre 2	0,00	595,00			20260703		
+VE	Ventes	66	20260703	512000	Banques			LOY-2026-07-C2	20260703	Loyer 07/2026 Chambre 2	595,00	0,00			20260703		
+VE	Ventes	67	20260703	706000	Prestations de services			LOY-2026-07-C3	20260703	Loyer 07/2026 Chambre 3	0,00	595,00			20260703		
+VE	Ventes	67	20260703	512000	Banques			LOY-2026-07-C3	20260703	Loyer 07/2026 Chambre 3	595,00	0,00			20260703		
+BQ	Banque	68	20260705	164000	Emprunts auprès des établissements de crédit			PRET-2026-07	20260705	Echeance pret 07/2026 capital	545,02	0,00			20260705		
+BQ	Banque	68	20260705	512000	Banques			PRET-2026-07	20260705	Echeance pret 07/2026 capital	0,00	545,02			20260705		
+AC	Achats	69	20260705	661000	Charges d’intérêts			PRET-2026-07	20260705	Echeance pret 07/2026 interets	726,74	0,00			20260705		
+AC	Achats	69	20260705	512000	Banques			PRET-2026-07	20260705	Echeance pret 07/2026 interets	0,00	726,74			20260705		
+AC	Achats	70	20260705	616000	Primes d’assurances			PRET-2026-07	20260705	Echeance pret 07/2026 assurance	20,83	0,00			20260705		
+AC	Achats	70	20260705	512000	Banques			PRET-2026-07	20260705	Echeance pret 07/2026 assurance	0,00	20,83			20260705		
+AC	Achats	71	20260708	626000	626000			BOX-2026-07	20260708	Internet fibre 07/2026	29,99	0,00			20260708		
+AC	Achats	71	20260708	512000	Banques			BOX-2026-07	20260708	Internet fibre 07/2026	0,00	29,99			20260708		
+AC	Achats	72	20260712	606100	606100			EDF-2026-07	20260712	Electricite 07/2026	95,00	0,00			20260712		
+AC	Achats	72	20260712	512000	Banques			EDF-2026-07	20260712	Electricite 07/2026	0,00	95,00			20260712		
+AC	Achats	73	20260728	627000	Services bancaires et assimilés			BQ-2026-07	20260728	Frais tenue de compte 07/2026	8,00	0,00			20260728		
+AC	Achats	73	20260728	512000	Banques			BQ-2026-07	20260728	Frais tenue de compte 07/2026	0,00	8,00			20260728		
+VE	Ventes	74	20260803	706000	Prestations de services			LOY-2026-08-C1	20260803	Loyer 08/2026 Chambre 1	0,00	595,00			20260803		
+VE	Ventes	74	20260803	512000	Banques			LOY-2026-08-C1	20260803	Loyer 08/2026 Chambre 1	595,00	0,00			20260803		
+VE	Ventes	75	20260803	706000	Prestations de services			LOY-2026-08-C2	20260803	Loyer 08/2026 Chambre 2	0,00	287,90			20260803		
+VE	Ventes	75	20260803	512000	Banques			LOY-2026-08-C2	20260803	Loyer 08/2026 Chambre 2	287,90	0,00			20260803		
+VE	Ventes	76	20260803	706000	Prestations de services			LOY-2026-08-C3	20260803	Loyer 08/2026 Chambre 3	0,00	595,00			20260803		
+VE	Ventes	76	20260803	512000	Banques			LOY-2026-08-C3	20260803	Loyer 08/2026 Chambre 3	595,00	0,00			20260803		
+BQ	Banque	77	20260805	164000	Emprunts auprès des établissements de crédit			PRET-2026-08	20260805	Echeance pret 08/2026 capital	546,68	0,00			20260805		
+BQ	Banque	77	20260805	512000	Banques			PRET-2026-08	20260805	Echeance pret 08/2026 capital	0,00	546,68			20260805		
+AC	Achats	78	20260805	661000	Charges d’intérêts			PRET-2026-08	20260805	Echeance pret 08/2026 interets	725,08	0,00			20260805		
+AC	Achats	78	20260805	512000	Banques			PRET-2026-08	20260805	Echeance pret 08/2026 interets	0,00	725,08			20260805		
+AC	Achats	79	20260805	616000	Primes d’assurances			PRET-2026-08	20260805	Echeance pret 08/2026 assurance	20,83	0,00			20260805		
+AC	Achats	79	20260805	512000	Banques			PRET-2026-08	20260805	Echeance pret 08/2026 assurance	0,00	20,83			20260805		
+AC	Achats	80	20260808	626000	626000			BOX-2026-08	20260808	Internet fibre 08/2026	29,99	0,00			20260808		
+AC	Achats	80	20260808	512000	Banques			BOX-2026-08	20260808	Internet fibre 08/2026	0,00	29,99			20260808		
+AC	Achats	81	20260812	606100	606100			EDF-2026-08	20260812	Electricite 08/2026	95,00	0,00			20260812		
+AC	Achats	81	20260812	512000	Banques			EDF-2026-08	20260812	Electricite 08/2026	0,00	95,00			20260812		
+AC	Achats	82	20260828	627000	Services bancaires et assimilés			BQ-2026-08	20260828	Frais tenue de compte 08/2026	8,00	0,00			20260828		
+AC	Achats	82	20260828	512000	Banques			BQ-2026-08	20260828	Frais tenue de compte 08/2026	0,00	8,00			20260828		
+AC	Achats	83	20260901	615000	Entretien et réparations			MENAGE-2026	20260901	Menage fin de bail Chambre 2	120,00	0,00			20260901		
+AC	Achats	83	20260901	512000	Banques			MENAGE-2026	20260901	Menage fin de bail Chambre 2	0,00	120,00			20260901		
+VE	Ventes	84	20260903	706000	Prestations de services			LOY-2026-09-C1	20260903	Loyer 09/2026 Chambre 1	0,00	595,00			20260903		
+VE	Ventes	84	20260903	512000	Banques			LOY-2026-09-C1	20260903	Loyer 09/2026 Chambre 1	595,00	0,00			20260903		
+VE	Ventes	85	20260903	706000	Prestations de services			LOY-2026-09-C2	20260903	Loyer 09/2026 Chambre 2	0,00	595,00			20260903		
+VE	Ventes	85	20260903	512000	Banques			LOY-2026-09-C2	20260903	Loyer 09/2026 Chambre 2	595,00	0,00			20260903		
+VE	Ventes	86	20260903	706000	Prestations de services			LOY-2026-09-C3	20260903	Loyer 09/2026 Chambre 3	0,00	595,00			20260903		
+VE	Ventes	86	20260903	512000	Banques			LOY-2026-09-C3	20260903	Loyer 09/2026 Chambre 3	595,00	0,00			20260903		
+BQ	Banque	87	20260905	164000	Emprunts auprès des établissements de crédit			PRET-2026-09	20260905	Echeance pret 09/2026 capital	548,34	0,00			20260905		
+BQ	Banque	87	20260905	512000	Banques			PRET-2026-09	20260905	Echeance pret 09/2026 capital	0,00	548,34			20260905		
+AC	Achats	88	20260905	661000	Charges d’intérêts			PRET-2026-09	20260905	Echeance pret 09/2026 interets	723,42	0,00			20260905		
+AC	Achats	88	20260905	512000	Banques			PRET-2026-09	20260905	Echeance pret 09/2026 interets	0,00	723,42			20260905		
+AC	Achats	89	20260905	616000	Primes d’assurances			PRET-2026-09	20260905	Echeance pret 09/2026 assurance	20,83	0,00			20260905		
+AC	Achats	89	20260905	512000	Banques			PRET-2026-09	20260905	Echeance pret 09/2026 assurance	0,00	20,83			20260905		
+AC	Achats	90	20260908	626000	626000			BOX-2026-09	20260908	Internet fibre 09/2026	29,99	0,00			20260908		
+AC	Achats	90	20260908	512000	Banques			BOX-2026-09	20260908	Internet fibre 09/2026	0,00	29,99			20260908		
+AC	Achats	91	20260912	606100	606100			EDF-2026-09	20260912	Electricite 09/2026	95,00	0,00			20260912		
+AC	Achats	91	20260912	512000	Banques			EDF-2026-09	20260912	Electricite 09/2026	0,00	95,00			20260912		
+AC	Achats	92	20260918	606100	606100			EAU-2026-T3	20260918	Eau T3 2026	84,50	0,00			20260918		
+AC	Achats	92	20260918	512000	Banques			EAU-2026-T3	20260918	Eau T3 2026	0,00	84,50			20260918		
+AC	Achats	93	20260928	627000	Services bancaires et assimilés			BQ-2026-09	20260928	Frais tenue de compte 09/2026	8,00	0,00			20260928		
+AC	Achats	93	20260928	512000	Banques			BQ-2026-09	20260928	Frais tenue de compte 09/2026	0,00	8,00			20260928		
+AC	Achats	94	20261002	614000	Charges de copropriété			COPRO-2026-T4	20261002	Appel de fonds copropriete T4	425,00	0,00			20261002		
+AC	Achats	94	20261002	512000	Banques			COPRO-2026-T4	20261002	Appel de fonds copropriete T4	0,00	425,00			20261002		
+VE	Ventes	95	20261003	706000	Prestations de services			LOY-2026-10-C1	20261003	Loyer 10/2026 Chambre 1	0,00	595,00			20261003		
+VE	Ventes	95	20261003	512000	Banques			LOY-2026-10-C1	20261003	Loyer 10/2026 Chambre 1	595,00	0,00			20261003		
+VE	Ventes	96	20261003	706000	Prestations de services			LOY-2026-10-C2	20261003	Loyer 10/2026 Chambre 2	0,00	595,00			20261003		
+VE	Ventes	96	20261003	512000	Banques			LOY-2026-10-C2	20261003	Loyer 10/2026 Chambre 2	595,00	0,00			20261003		
+VE	Ventes	97	20261003	706000	Prestations de services			LOY-2026-10-C3	20261003	Loyer 10/2026 Chambre 3	0,00	595,00			20261003		
+VE	Ventes	97	20261003	512000	Banques			LOY-2026-10-C3	20261003	Loyer 10/2026 Chambre 3	595,00	0,00			20261003		
+BQ	Banque	98	20261005	164000	Emprunts auprès des établissements de crédit			PRET-2026-10	20261005	Echeance pret 10/2026 capital	550,01	0,00			20261005		
+BQ	Banque	98	20261005	512000	Banques			PRET-2026-10	20261005	Echeance pret 10/2026 capital	0,00	550,01			20261005		
+AC	Achats	99	20261005	661000	Charges d’intérêts			PRET-2026-10	20261005	Echeance pret 10/2026 interets	721,75	0,00			20261005		
+AC	Achats	99	20261005	512000	Banques			PRET-2026-10	20261005	Echeance pret 10/2026 interets	0,00	721,75			20261005		
+AC	Achats	100	20261005	616000	Primes d’assurances			PRET-2026-10	20261005	Echeance pret 10/2026 assurance	20,83	0,00			20261005		
+AC	Achats	100	20261005	512000	Banques			PRET-2026-10	20261005	Echeance pret 10/2026 assurance	0,00	20,83			20261005		
+AC	Achats	101	20261008	626000	626000			BOX-2026-10	20261008	Internet fibre 10/2026	29,99	0,00			20261008		
+AC	Achats	101	20261008	512000	Banques			BOX-2026-10	20261008	Internet fibre 10/2026	0,00	29,99			20261008		
+AC	Achats	102	20261012	606100	606100			EDF-2026-10	20261012	Electricite 10/2026	95,00	0,00			20261012		
+AC	Achats	102	20261012	512000	Banques			EDF-2026-10	20261012	Electricite 10/2026	0,00	95,00			20261012		
+AC	Achats	103	20261015	635120	635120			TF-2026	20261015	Taxe fonciere 2026	1512,00	0,00			20261015		
+AC	Achats	103	20261015	512000	Banques			TF-2026	20261015	Taxe fonciere 2026	0,00	1512,00			20261015		
+AC	Achats	104	20261028	627000	Services bancaires et assimilés			BQ-2026-10	20261028	Frais tenue de compte 10/2026	8,00	0,00			20261028		
+AC	Achats	104	20261028	512000	Banques			BQ-2026-10	20261028	Frais tenue de compte 10/2026	0,00	8,00			20261028		
+VE	Ventes	105	20261103	706000	Prestations de services			LOY-2026-11-C1	20261103	Loyer 11/2026 Chambre 1	0,00	595,00			20261103		
+VE	Ventes	105	20261103	512000	Banques			LOY-2026-11-C1	20261103	Loyer 11/2026 Chambre 1	595,00	0,00			20261103		
+VE	Ventes	106	20261103	706000	Prestations de services			LOY-2026-11-C2	20261103	Loyer 11/2026 Chambre 2	0,00	595,00			20261103		
+VE	Ventes	106	20261103	512000	Banques			LOY-2026-11-C2	20261103	Loyer 11/2026 Chambre 2	595,00	0,00			20261103		
+VE	Ventes	107	20261103	706000	Prestations de services			LOY-2026-11-C3	20261103	Loyer 11/2026 Chambre 3	0,00	595,00			20261103		
+VE	Ventes	107	20261103	512000	Banques			LOY-2026-11-C3	20261103	Loyer 11/2026 Chambre 3	595,00	0,00			20261103		
+AC	Achats	108	20261105	615200	615200			CHAUD-2026	20261105	Entretien chaudiere	150,00	0,00			20261105		
+AC	Achats	108	20261105	512000	Banques			CHAUD-2026	20261105	Entretien chaudiere	0,00	150,00			20261105		
+BQ	Banque	109	20261105	164000	Emprunts auprès des établissements de crédit			PRET-2026-11	20261105	Echeance pret 11/2026 capital	551,68	0,00			20261105		
+BQ	Banque	109	20261105	512000	Banques			PRET-2026-11	20261105	Echeance pret 11/2026 capital	0,00	551,68			20261105		
+AC	Achats	110	20261105	661000	Charges d’intérêts			PRET-2026-11	20261105	Echeance pret 11/2026 interets	720,08	0,00			20261105		
+AC	Achats	110	20261105	512000	Banques			PRET-2026-11	20261105	Echeance pret 11/2026 interets	0,00	720,08			20261105		
+AC	Achats	111	20261105	616000	Primes d’assurances			PRET-2026-11	20261105	Echeance pret 11/2026 assurance	20,83	0,00			20261105		
+AC	Achats	111	20261105	512000	Banques			PRET-2026-11	20261105	Echeance pret 11/2026 assurance	0,00	20,83			20261105		
+AC	Achats	112	20261108	626000	626000			BOX-2026-11	20261108	Internet fibre 11/2026	29,99	0,00			20261108		
+AC	Achats	112	20261108	512000	Banques			BOX-2026-11	20261108	Internet fibre 11/2026	0,00	29,99			20261108		
+AC	Achats	113	20261112	606100	606100			EDF-2026-11	20261112	Electricite 11/2026	95,00	0,00			20261112		
+AC	Achats	113	20261112	512000	Banques			EDF-2026-11	20261112	Electricite 11/2026	0,00	95,00			20261112		
+AC	Achats	114	20261128	627000	Services bancaires et assimilés			BQ-2026-11	20261128	Frais tenue de compte 11/2026	8,00	0,00			20261128		
+AC	Achats	114	20261128	512000	Banques			BQ-2026-11	20261128	Frais tenue de compte 11/2026	0,00	8,00			20261128		
+VE	Ventes	115	20261203	706000	Prestations de services			LOY-2026-12-C1	20261203	Loyer 12/2026 Chambre 1	0,00	595,00			20261203		
+VE	Ventes	115	20261203	512000	Banques			LOY-2026-12-C1	20261203	Loyer 12/2026 Chambre 1	595,00	0,00			20261203		
+VE	Ventes	116	20261203	706000	Prestations de services			LOY-2026-12-C2	20261203	Loyer 12/2026 Chambre 2	0,00	595,00			20261203		
+VE	Ventes	116	20261203	512000	Banques			LOY-2026-12-C2	20261203	Loyer 12/2026 Chambre 2	595,00	0,00			20261203		
+VE	Ventes	117	20261203	706000	Prestations de services			LOY-2026-12-C3	20261203	Loyer 12/2026 Chambre 3	0,00	595,00			20261203		
+VE	Ventes	117	20261203	512000	Banques			LOY-2026-12-C3	20261203	Loyer 12/2026 Chambre 3	595,00	0,00			20261203		
+BQ	Banque	118	20261205	164000	Emprunts auprès des établissements de crédit			PRET-2026-12	20261205	Echeance pret 12/2026 capital	553,36	0,00			20261205		
+BQ	Banque	118	20261205	512000	Banques			PRET-2026-12	20261205	Echeance pret 12/2026 capital	0,00	553,36			20261205		
+AC	Achats	119	20261205	661000	Charges d’intérêts			PRET-2026-12	20261205	Echeance pret 12/2026 interets	718,40	0,00			20261205		
+AC	Achats	119	20261205	512000	Banques			PRET-2026-12	20261205	Echeance pret 12/2026 interets	0,00	718,40			20261205		
+AC	Achats	120	20261205	616000	Primes d’assurances			PRET-2026-12	20261205	Echeance pret 12/2026 assurance	20,83	0,00			20261205		
+AC	Achats	120	20261205	512000	Banques			PRET-2026-12	20261205	Echeance pret 12/2026 assurance	0,00	20,83			20261205		
+AC	Achats	121	20261208	626000	626000			BOX-2026-12	20261208	Internet fibre 12/2026	29,99	0,00			20261208		
+AC	Achats	121	20261208	512000	Banques			BOX-2026-12	20261208	Internet fibre 12/2026	0,00	29,99			20261208		
+AC	Achats	122	20261212	606100	606100			EDF-2026-12	20261212	Electricite 12/2026	142,00	0,00			20261212		
+AC	Achats	122	20261212	512000	Banques			EDF-2026-12	20261212	Electricite 12/2026	0,00	142,00			20261212		
+AC	Achats	123	20261215	635110	635110			CFE-2026	20261215	CFE 2026	382,00	0,00			20261215		
+AC	Achats	123	20261215	512000	Banques			CFE-2026	20261215	CFE 2026	0,00	382,00			20261215		
+AC	Achats	124	20261218	606100	606100			EAU-2026-T4	20261218	Eau T4 2026	84,50	0,00			20261218		
+AC	Achats	124	20261218	512000	Banques			EAU-2026-T4	20261218	Eau T4 2026	0,00	84,50			20261218		
+AC	Achats	125	20261228	627000	Services bancaires et assimilés			BQ-2026-12	20261228	Frais tenue de compte 12/2026	8,00	0,00			20261228		
+AC	Achats	125	20261228	512000	Banques			BQ-2026-12	20261228	Frais tenue de compte 12/2026	0,00	8,00			20261228		
+OD	Operations diverses	126	20261231	681100	Dotations aux amortissements sur immobilisations			DOT-gros_oeuvre	20261231	Dotation Gros oeuvre	2472,30	0,00			20261231		
+OD	Operations diverses	126	20261231	281300	Amortissements des constructions			DOT-gros_oeuvre	20261231	Dotation Gros oeuvre	0,00	2472,30			20261231		
+OD	Operations diverses	127	20261231	681100	Dotations aux amortissements sur immobilisations			DOT-toiture	20261231	Dotation Toiture et etancheite	988,95	0,00			20261231		
+OD	Operations diverses	127	20261231	281350	Amortissements des installations générales			DOT-toiture	20261231	Dotation Toiture et etancheite	0,00	988,95			20261231		
+OD	Operations diverses	128	20261231	681100	Dotations aux amortissements sur immobilisations			DOT-facade	20261231	Dotation Facade et menuiseries	1236,16	0,00			20261231		
+OD	Operations diverses	128	20261231	281350	Amortissements des installations générales			DOT-facade	20261231	Dotation Facade et menuiseries	0,00	1236,16			20261231		
+OD	Operations diverses	129	20261231	681100	Dotations aux amortissements sur immobilisations			DOT-electricite	20261231	Dotation Installations electriques	1236,16	0,00			20261231		
+OD	Operations diverses	129	20261231	281350	Amortissements des installations générales			DOT-electricite	20261231	Dotation Installations electriques	0,00	1236,16			20261231		
+OD	Operations diverses	130	20261231	681100	Dotations aux amortissements sur immobilisations			DOT-plomberie	20261231	Dotation Plomberie et sanitaires	1236,16	0,00			20261231		
+OD	Operations diverses	130	20261231	281350	Amortissements des installations générales			DOT-plomberie	20261231	Dotation Plomberie et sanitaires	0,00	1236,16			20261231		
+OD	Operations diverses	131	20261231	681100	Dotations aux amortissements sur immobilisations			DOT-agencements	20261231	Dotation Agencements interieurs	3296,86	0,00			20261231		
+OD	Operations diverses	131	20261231	281350	Amortissements des installations générales			DOT-agencements	20261231	Dotation Agencements interieurs	0,00	3296,86			20261231		
+OD	Operations diverses	132	20261231	681100	Dotations aux amortissements sur immobilisations			DOT-mobilier	20261231	Dotation Mobilier	1399,46	0,00			20261231		
+OD	Operations diverses	132	20261231	281840	Amortissements du mobilier			DOT-mobilier	20261231	Dotation Mobilier	0,00	1399,46			20261231		

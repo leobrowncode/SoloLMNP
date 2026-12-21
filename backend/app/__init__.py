@@ -1,1 +1,0 @@
-"""SoloLMNP backend package."""

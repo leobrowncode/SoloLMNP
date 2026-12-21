@@ -1,9 +1,23 @@
 # Politique de sécurité
 
-Ne pas utiliser SoloLMNP comme base de déclaration. Les millésimes chargés restent en recherche. Signaler confidentiellement les vulnérabilités au mainteneur du dépôt. La relecture du 30 octobre 2026, les correctifs et les risques acceptés sont dans [docs/SECURITY.md](docs/SECURITY.md).
+Signaler confidentiellement une vulnérabilité au mainteneur du dépôt. SoloLMNP aide à préparer une déclaration ; il ne la remplace pas et n'envoie rien à l'administration.
 
-Principes : écoute loopback sur la machine hôte, moindre privilège, CORS en liste fermée, requêtes SQLAlchemy paramétrées, CSP au proxy, aucun rendu HTML non assaini, aucun shell construit avec entrée utilisateur. Les uploads sont limités, détectés par signature, renommés en UUID, créés sans écrasement hors webroot, hachés SHA-256 et jamais interprétés. YAML est chargé via `safe_load` ; pickle et XML avec entités sont interdits. Secrets et données personnelles sont exclus de Git.
+## Accès
 
-Les backups sont sensibles : archive manifeste + base SQLite cohérente + documents, chiffrement recommandé hors application. La restauration contrôle l’archive, prend une sauvegarde préalable, puis remplace atomiquement le fichier SQLite. Elle ne réécrit pas une écriture validée en place.
+- Un seul utilisateur : le compte Google `AUTH_EMAIL`. Aucun mot de passe n'est stocké par SoloLMNP.
+- Connexion OpenID Connect Google, flux code avec PKCE S256, `state` et `nonce` gardés dans un cookie signé de 10 minutes limité à `/api/auth/google`. Le jeton d'identité est reçu directement de Google en TLS ; `iss`, `aud`, `exp`, `nonce`, `email_verified` et l'adresse sont vérifiés.
+- La session est un cookie `httpOnly`, `secure` en production, `SameSite=Lax`, signé HMAC-SHA256 avec `AUTH_SECRET` (32 caractères au moins) et valable 30 jours. Changer `AUTH_SECRET` révoque toutes les sessions.
+- `src/proxy.ts` garde toutes les pages et les API. La lecture du dossier, chaque server action et chaque route d'export revérifient la session côté serveur (`requireUser`).
+- Sans base, hors production, l'application sert un dossier de démonstration en mémoire, sans connexion, signalé par un bandeau. Dès que `DATABASE_URL` est défini, et toujours en production, une variable d'authentification manquante donne une erreur 503.
 
-Dans Compose, le conteneur API écoute `0.0.0.0` pour le proxy du frontend. Ce port n’est pas publié. L’interface publiée est liée à `127.0.0.1`.
+## Données
+
+- Aucun secret dans le dépôt : `.env*` est ignoré, `.env.example` ne contient que des noms. Les valeurs vont dans les variables d'environnement Vercel.
+- Requêtes Drizzle paramétrées. Entrées validées par Zod côté serveur, montants en centimes entiers.
+- L'import CSV est lu dans le navigateur ; seules les lignes retenues sont envoyées, puis revalidées.
+- Relevés bancaires et FEC réels exclus de Git (`*.csv`, `*FEC*.txt`), sauf les fichiers fictifs de `golden/` et `public/exemples/`.
+- En-têtes : `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Referrer-Policy`, `Permissions-Policy`. Pages en `noindex`.
+
+## Sauvegarde
+
+La sauvegarde JSON de la page Export contient tout le dossier : la traiter comme une pièce comptable (stockage chiffré, hors dépôt). Neon conserve en plus l'historique de la base selon l'offre choisie.
