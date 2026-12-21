@@ -42,7 +42,7 @@ export default async function ExportPage() {
             <Row label="SHA-256" info="Empreinte du fichier, reprise dans la notice descriptive." value={<span className="num block max-w-56 truncate text-xs text-ink-3" title={hash}>{hash}</span>} />
           </div>
           <div className="flex flex-col gap-3">
-            <ul className="divide-y divide-line rounded-card border border-line">
+            <ul className="divide-y divide-card overflow-hidden rounded-soft-sm bg-canvas">
               {report.blocking.length === 0 && report.warnings.length === 0 ? (
                 <li className="flex items-center gap-2.5 px-4 py-2.5 text-sm text-ink-2">
                   <CheckIcon size={15} className="text-positive" /> Contrôles A47 A-1 passés

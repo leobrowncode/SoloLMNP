@@ -4,10 +4,10 @@
   --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, monospace;
 
-  --color-canvas: #f6f7f9;
+  --color-canvas: #f4f5f8;
   --color-card: #ffffff;
-  --color-line: #e4e7ec;
-  --color-line-strong: #cfd4dc;
+  --color-line: #eceef2;
+  --color-line-strong: #d9dde4;
   --color-ink: #161a23;
   --color-ink-2: #3d4452;
   --color-ink-3: #6b7280;
@@ -15,7 +15,7 @@
   --color-accent: #2c4a7a;
   --color-accent-soft: #eef2f8;
   --color-positive: #1d6b45;
-  --color-positive-soft: #ecf6f0;
+  --color-positive-soft: #e9f5ee;
   --color-negative: #a8321f;
   --color-negative-soft: #fbefec;
   --color-warning: #8a5a00;
@@ -30,7 +30,14 @@
   --color-chart-7: #c9a66b;
   --color-chart-8: #d9d2c3;
 
-  --radius-card: 6px;
+  /* Style doux : cartes blanches sans bordure, ombre large et diffuse sur le fond gris, contrôles en pilules. */
+  --radius-card: 24px;
+  --radius-soft-sm: 18px;
+  --radius-control: 12px;
+  --shadow-soft: 0 1px 2px rgb(22 26 35 / 0.03), 0 12px 24px rgb(22 26 35 / 0.04);
+  --shadow-soft-hover: 0 2px 6px rgb(22 26 35 / 0.05), 0 24px 48px rgb(22 26 35 / 0.1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-soft-out: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @layer base {
@@ -65,30 +72,114 @@
 
 @utility field {
   width: 100%;
-  border: 1px solid var(--color-line-strong);
-  border-radius: var(--radius-card);
-  background: var(--color-card);
-  padding: 0.4375rem 0.625rem;
+  border: 1px solid transparent;
+  border-radius: var(--radius-control);
+  background: var(--color-canvas);
+  padding: 0.5rem 0.75rem;
   font-size: 0.875rem;
   line-height: 1.25rem;
   color: var(--color-ink);
+  transition:
+    background-color 150ms ease,
+    border-color 150ms ease,
+    box-shadow 150ms ease;
+  &:hover:not(:disabled) {
+    background: #eef0f4;
+  }
   &:focus {
     outline: none;
     border-color: var(--color-accent);
-    box-shadow: 0 0 0 3px var(--color-accent-soft);
+    background: var(--color-card);
+    box-shadow: 0 0 0 4px var(--color-accent-soft);
   }
   &:disabled {
-    background: var(--color-canvas);
     color: var(--color-ink-3);
+    opacity: 0.7;
   }
 }
 
 @layer components {
-  select.field {
+  select.field,
+  select.pill-select {
     appearance: none;
-    padding-right: 1.75rem;
+    padding-right: 1.875rem;
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' fill='none' stroke='%239aa1ad' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1 1l4 4 4-4'/%3E%3C/svg%3E");
     background-repeat: no-repeat;
-    background-position: right 0.625rem center;
+    background-position: right 0.75rem center;
+  }
+}
+
+/* Fenêtres : la page se floute derrière un voile léger. */
+dialog.soft-dialog::backdrop {
+  background: rgb(22 26 35 / 0.18);
+  backdrop-filter: blur(10px);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Ouverture en un seul mouvement à la taille finale, opaque tôt pour ne jamais laisser voir la page au travers. */
+  dialog.soft-dialog[open] {
+    animation: soft-dialog-in 260ms var(--ease-soft-out);
+  }
+  dialog.soft-dialog[open]::backdrop {
+    animation: soft-fade-in 200ms ease-out;
+  }
+
+  /* Rangées de cartes et boutons d'en-tête : chaque enfant monte à son tour avec le ressort. */
+  .soft-stagger > * {
+    animation: soft-rise 460ms var(--ease-spring) backwards;
+  }
+  .soft-stagger > :nth-child(2) {
+    animation-delay: 50ms;
+  }
+  .soft-stagger > :nth-child(3) {
+    animation-delay: 100ms;
+  }
+  .soft-stagger > :nth-child(4) {
+    animation-delay: 150ms;
+  }
+  .soft-stagger > :nth-child(n + 5) {
+    animation-delay: 200ms;
+  }
+  .soft-pop {
+    animation: soft-rise 360ms var(--ease-spring) backwards;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) and (max-width: 639px) {
+  dialog.soft-dialog[open] {
+    animation-name: soft-sheet-in;
+  }
+}
+
+@keyframes soft-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes soft-dialog-in {
+  from {
+    opacity: 0;
+    scale: 0.96;
+  }
+  35% {
+    opacity: 1;
+  }
+}
+
+@keyframes soft-sheet-in {
+  from {
+    opacity: 0;
+    translate: 0 1.5rem;
+  }
+  35% {
+    opacity: 1;
+  }
+}
+
+@keyframes soft-rise {
+  from {
+    opacity: 0;
+    transform: translateY(-10px) scale(0.96);
   }
 }

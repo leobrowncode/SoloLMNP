@@ -2,7 +2,7 @@
 
 import { startTransition, useEffect, useRef, type FormEvent, type ReactNode } from "react";
 import { CrossIcon } from "./icons";
-import { cx, InfoTip } from "./ui";
+import { cx, iconButtonClass, InfoTip } from "./ui";
 
 export function Dialog({ open, onClose, title, info, children, wide }: { open: boolean; onClose: () => void; title: string; info?: ReactNode; children: ReactNode; wide?: boolean }) {
   const ref = useRef<HTMLDialogElement>(null);
@@ -19,20 +19,20 @@ export function Dialog({ open, onClose, title, info, children, wide }: { open: b
       onClick={(event) => {
         if (event.target === ref.current) onClose();
       }}
-      className={cx("m-auto w-[calc(100%-2rem)] rounded-card border border-line bg-card p-0 text-ink backdrop:bg-[rgba(22,26,35,0.28)]", wide ? "max-w-3xl" : "max-w-lg")}
+      className={cx("soft-dialog m-auto w-[calc(100%-2rem)] rounded-card bg-card p-0 text-ink shadow-soft-hover", wide ? "max-w-3xl" : "max-w-lg")}
     >
       {open ? (
         <div>
-          <header className="flex items-center justify-between border-b border-line px-5 py-3">
-            <h2 className="flex items-center gap-1.5 text-sm font-medium">
+          <header className="flex items-center justify-between px-6 pt-5 pb-1">
+            <h2 className="flex items-center gap-1.5 text-lg font-semibold tracking-tight">
               {title}
               {info ? <InfoTip align="start">{info}</InfoTip> : null}
             </h2>
-            <button type="button" onClick={onClose} aria-label="Fermer" className="rounded-card p-1 text-ink-3 hover:bg-canvas hover:text-ink">
+            <button type="button" onClick={onClose} aria-label="Fermer" className={iconButtonClass()}>
               <CrossIcon />
             </button>
           </header>
-          <div className="p-5">{children}</div>
+          <div className="px-6 pt-3 pb-6">{children}</div>
         </div>
       ) : null}
     </dialog>

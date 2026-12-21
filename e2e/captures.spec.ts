@@ -15,6 +15,6 @@ for (const screen of SCREENS) {
     await expect(page.locator("h1")).toContainText(screen.title);
     await expect(page.locator("main")).toContainText(screen.figure);
     await page.evaluate(() => document.fonts.ready);
-    await page.screenshot({ path: `e2e/captures/${screen.file}.png`, fullPage: true });
+    await page.screenshot({ path: `e2e/captures/${screen.file}.png`, fullPage: true, animations: "disabled" });
   });
 }

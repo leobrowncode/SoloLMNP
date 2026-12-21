@@ -116,7 +116,7 @@ export function CarryEditor({ kind, items, year }: { kind: "amortissement" | "de
               onChange={(event) => setRows((current) => current.map((item, position) => (position === index ? { ...item, amount: event.target.value } : item)))}
               className="field num text-right"
             />
-            <button type="button" aria-label="Retirer" onClick={() => setRows((current) => current.filter((_, position) => position !== index))} className="rounded-card p-1.5 text-ink-3 hover:bg-canvas hover:text-negative">
+            <button type="button" aria-label="Retirer" onClick={() => setRows((current) => current.filter((_, position) => position !== index))} className="rounded-full p-1.5 text-ink-3 hover:bg-canvas hover:text-negative">
               <TrashIcon />
             </button>
           </div>
@@ -153,12 +153,12 @@ export function RulesEditor({ rules }: { rules: { id: number; pattern: string; a
         <ul className="divide-y divide-line border-b border-line">
           {rules.map((rule) => (
             <li key={rule.id} className="flex items-center gap-3 px-5 py-2 text-sm">
-              <code className="num rounded-[4px] bg-canvas px-1.5 py-0.5 text-xs text-ink">{rule.pattern}</code>
+              <code className="num rounded-full bg-canvas px-2 py-0.5 text-xs text-ink">{rule.pattern}</code>
               <span className="flex-1 truncate text-ink-2">
                 {rule.account.slice(0, 3)} · {accountLabel(rule.account)}
               </span>
               <span className="text-xs text-ink-4">{DIRECTIONS[rule.direction as keyof typeof DIRECTIONS]}</span>
-              <button type="button" aria-label={`Supprimer la règle ${rule.pattern}`} onClick={() => start(async () => void (await deleteRule(rule.id)))} className="rounded-card p-1.5 text-ink-3 hover:bg-canvas hover:text-negative">
+              <button type="button" aria-label={`Supprimer la règle ${rule.pattern}`} onClick={() => start(async () => void (await deleteRule(rule.id)))} className="rounded-full p-1.5 text-ink-3 hover:bg-canvas hover:text-negative">
                 <TrashIcon />
               </button>
             </li>

@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { UploadIcon } from "@/components/icons";
-import { ButtonLink, Card, cx, PageHeader } from "@/components/ui";
+import { ButtonLink, Card, cx, PageHeader, pillItemClass, pillListClass } from "@/components/ui";
 import { formatEuros } from "@/lib/engine/money";
 import { IGNORED_ACCOUNT } from "@/lib/engine/types";
 import { requireComputed } from "@/lib/workspace";
@@ -68,24 +68,29 @@ export default async function TransactionsPage({ searchParams }: { searchParams:
       </PageHeader>
 
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-        <div className="flex flex-wrap gap-1 rounded-card border border-line bg-card p-1">
+        <div className={pillListClass()}>
           {FILTERS.map((item) => (
             <Link
               key={item.id}
               href={item.id === "toutes" ? "/transactions" : `/transactions?filtre=${item.id}`}
-              className={cx(
-                "flex items-center gap-1.5 rounded-[4px] px-2.5 py-1 text-sm transition-colors",
-                filter === item.id ? "bg-accent-soft font-medium text-accent" : "text-ink-3 hover:text-ink",
-              )}
+              aria-current={filter === item.id ? "page" : undefined}
+              className={pillItemClass(filter === item.id)}
             >
               {item.label}
-              <span className={cx("num text-xs", item.id === "a-categoriser" && counts[item.id] > 0 ? "text-warning" : "text-ink-4")}>{counts[item.id]}</span>
+              <span
+                className={cx(
+                  "num text-xs",
+                  item.id === "a-categoriser" && counts[item.id] > 0 ? (filter === item.id ? "text-[#f3c86b]" : "text-warning") : filter === item.id ? "text-white/60" : "text-ink-4",
+                )}
+              >
+                {counts[item.id]}
+              </span>
             </Link>
           ))}
         </div>
         <form className="flex items-center gap-2" action="/transactions">
           {filter !== "toutes" ? <input type="hidden" name="filtre" value={filter} /> : null}
-          <input name="q" defaultValue={params.q ?? ""} placeholder="Rechercher" aria-label="Rechercher un libellé" className="field w-56" />
+          <input name="q" defaultValue={params.q ?? ""} placeholder="Rechercher" aria-label="Rechercher un libellé" className="field h-10 w-56 rounded-full! bg-card! px-4! shadow-soft" />
         </form>
       </div>
 

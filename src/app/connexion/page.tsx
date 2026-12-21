@@ -1,5 +1,5 @@
 import { redirect } from "next/navigation";
-import { Card, cx, buttonClass } from "@/components/ui";
+import { BrandMark, Card, cx, buttonClass } from "@/components/ui";
 import { safeNext, type LoginError } from "@/lib/auth/google";
 import { authConfig } from "@/lib/auth/session";
 
@@ -31,11 +31,14 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
   const href = `/api/auth/google?suite=${encodeURIComponent(safeNext(suite))}`;
   return (
     <main className="flex min-h-screen items-center justify-center px-5">
-      <div className="w-full max-w-sm">
-        <div className="mb-6 text-center text-lg font-semibold tracking-tight">SoloLMNP</div>
+      <div className="soft-pop w-full max-w-sm">
+        <div className="mb-8 flex flex-col items-center gap-4">
+          <BrandMark size="lg" />
+          <h1 className="text-3xl font-semibold tracking-tight">SoloLMNP</h1>
+        </div>
         <Card className="space-y-4 p-6">
           {/* Navigation complète : la route lance une redirection vers Google. */}
-          <a href={href} className={cx(buttonClass("secondary"), "w-full")}>
+          <a href={href} className={cx(buttonClass("primary"), "h-11 w-full")}>
             <GoogleLogo /> Continuer avec Google
           </a>
           {message ? (

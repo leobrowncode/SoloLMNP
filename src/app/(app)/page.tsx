@@ -36,16 +36,19 @@ function steps(workspace: Workspace, result: YearResult): Step[] {
 function Stepper({ items }: { items: Step[] }) {
   const current = items.findIndex((item) => !item.done);
   return (
-    <ol className="grid grid-cols-1 overflow-hidden rounded-card border border-line bg-card sm:grid-cols-5">
+    <ol className="grid grid-cols-1 gap-1 rounded-card bg-card p-1.5 shadow-soft sm:grid-cols-5">
       {items.map((item, index) => {
         const active = index === current;
         return (
-          <li key={item.href} className={cx("border-line not-last:border-b sm:not-last:border-r sm:not-last:border-b-0", active && "bg-accent-soft")}>
-            <Link href={item.href} className="group flex h-full items-center gap-3 px-4 py-3.5">
+          <li key={item.href}>
+            <Link
+              href={item.href}
+              className={cx("group flex h-full items-center gap-3 rounded-soft-sm px-3.5 py-3 transition-colors", active ? "bg-accent-soft" : "hover:bg-canvas")}
+            >
               <span
                 className={cx(
-                  "num flex h-6 w-6 shrink-0 items-center justify-center rounded-full border text-xs",
-                  item.done ? "border-positive bg-positive text-white" : active ? "border-accent text-accent" : "border-line-strong text-ink-4",
+                  "num flex size-7 shrink-0 items-center justify-center rounded-full text-xs",
+                  item.done ? "bg-ink text-white" : active ? "bg-accent text-white" : "bg-canvas text-ink-4",
                 )}
               >
                 {item.done ? <CheckIcon size={13} /> : index + 1}
@@ -64,13 +67,14 @@ function Stepper({ items }: { items: Step[] }) {
 }
 
 function Kpi({ label, value, info, tone }: { label: string; value: number; info: string; tone?: "result" }) {
+  const result = tone === "result";
   return (
-    <Card className="px-5 py-4">
-      <div className="flex items-center gap-1.5 text-xs text-ink-3">
+    <Card className={cx("px-5 pt-4 pb-5", result && "bg-ink text-white [&_button]:text-white/50 [&_button:hover]:text-white")}>
+      <div className={cx("flex items-center gap-1.5 text-xs", result ? "text-white/70" : "text-ink-3")}>
         {label}
         <InfoTip align="start">{info}</InfoTip>
       </div>
-      <div className={cx("num mt-2 text-[22px] font-medium tracking-tight", tone === "result" ? "text-accent" : "text-ink")}>{formatEuros(value)}</div>
+      <div className={cx("num mt-3 text-[26px] leading-none font-medium tracking-tight", result ? "text-white" : "text-ink")}>{formatEuros(value)}</div>
     </Card>
   );
 }
@@ -103,14 +107,16 @@ export default async function DashboardPage() {
 
   return (
     <div className="space-y-6">
-      <div className="flex items-baseline justify-between gap-4">
-        <h1 className="text-xl font-semibold tracking-tight">Tableau de bord</h1>
-        <span className="num text-sm text-ink-3">{workspace.property.siret ? `SIREN ${workspace.property.siret.slice(0, 9).replace(/(\d{3})(?=\d)/g, "$1 ")}` : null}</span>
+      <div className="flex flex-wrap items-end justify-between gap-4 pb-2">
+        <h1 className="text-3xl font-semibold tracking-tight sm:text-[34px]">Tableau de bord</h1>
+        {workspace.property.siret ? (
+          <span className="num soft-pop rounded-full bg-card px-3.5 py-1.5 text-xs text-ink-3 shadow-soft">SIREN {workspace.property.siret.slice(0, 9).replace(/(\d{3})(?=\d)/g, "$1 ")}</span>
+        ) : null}
       </div>
 
       <Stepper items={steps(workspace, result)} />
 
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="soft-stagger grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <Kpi label="Recettes" value={result.income} info="Loyers et produits encaissés sur l'exercice (comptes 70 à 76), hors dépôts de garantie. Ce total sert au suivi du seuil LMP." />
         <Kpi label="Charges déductibles" value={result.otherCharges} info="Charges de l'exercice hors amortissements : intérêts, assurances, taxe foncière, CFE, copropriété, énergie, entretien, frais bancaires. Le capital remboursé n'est pas une charge." />
         <Kpi
@@ -155,7 +161,7 @@ export default async function DashboardPage() {
               <Amount value={result.revenue} className="text-base font-medium text-ink" />
               <span className="num text-xs text-ink-3">/ {formatEuros(LMP_THRESHOLD)}</span>
             </div>
-            <div className="mt-3 h-2 overflow-hidden rounded-full bg-line">
+            <div className="mt-3 h-2.5 overflow-hidden rounded-full bg-canvas">
               <div className={cx("h-full rounded-full", result.revenue > LMP_THRESHOLD ? "bg-warning" : "bg-accent")} style={{ width: `${lmpRatio * 100}%` }} />
             </div>
             <div className="mt-2 text-xs text-ink-3">{result.revenue > LMP_THRESHOLD ? "Seuil dépassé" : `Marge ${formatEuros(LMP_THRESHOLD - result.revenue)}`}</div>

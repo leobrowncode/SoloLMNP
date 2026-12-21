@@ -109,10 +109,10 @@ export function TransactionTable({ rows }: { rows: TransactionView[] }) {
                 <td className={cx("num px-3 py-2 text-right", row.amount > 0 ? "text-positive" : "text-ink")}>{formatEuros(row.amount, { sign: true })}</td>
                 <td className="px-5 py-2">
                   <div className="flex justify-end gap-0.5 opacity-40 transition-opacity group-hover:opacity-100 focus-within:opacity-100">
-                    <button type="button" title="Ventiler" aria-label={`Ventiler ${row.label}`} onClick={() => setSplitting(row)} className="rounded-card p-1.5 text-ink-3 hover:bg-canvas hover:text-ink">
+                    <button type="button" title="Ventiler" aria-label={`Ventiler ${row.label}`} onClick={() => setSplitting(row)} className="rounded-full p-1.5 text-ink-3 hover:bg-canvas hover:text-ink">
                       <SplitIcon />
                     </button>
-                    <button type="button" title="Supprimer" aria-label={`Supprimer ${row.label}`} onClick={() => remove(row)} className="rounded-card p-1.5 text-ink-3 hover:bg-negative-soft hover:text-negative">
+                    <button type="button" title="Supprimer" aria-label={`Supprimer ${row.label}`} onClick={() => remove(row)} className="rounded-full p-1.5 text-ink-3 hover:bg-negative-soft hover:text-negative">
                       <TrashIcon />
                     </button>
                   </div>
@@ -178,7 +178,7 @@ function SplitDialog({ row, siblings, onClose }: { row: TransactionView; sibling
 
   return (
     <Dialog open onClose={onClose} title="Ventiler la ligne" wide info="Une ligne bancaire peut couvrir plusieurs comptes. Échéance de prêt : le capital (164) réduit la dette sans être une charge, seuls les intérêts (661) et l'assurance emprunteur (616) sont déductibles. Le tableau d'amortissement de la banque donne la répartition.">
-      <div className="mb-4 flex items-center justify-between rounded-card border border-line bg-canvas px-4 py-2.5 text-sm">
+      <div className="mb-4 flex items-center justify-between rounded-soft-sm bg-canvas px-4 py-2.5 text-sm">
         <span className="truncate text-ink-2">{base}</span>
         <span className="num font-medium">{formatEuros(total, { sign: true })}</span>
       </div>
@@ -193,7 +193,7 @@ function SplitDialog({ row, siblings, onClose }: { row: TransactionView; sibling
               aria-label="Retirer la ligne"
               disabled={parts.length <= 2}
               onClick={() => setParts((current) => current.filter((_, position) => position !== index))}
-              className="rounded-card p-1.5 text-ink-3 hover:bg-canvas disabled:opacity-30"
+              className="rounded-full p-1.5 text-ink-3 hover:bg-canvas disabled:opacity-30"
             >
               <TrashIcon />
             </button>

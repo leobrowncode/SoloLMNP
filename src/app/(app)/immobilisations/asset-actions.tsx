@@ -35,10 +35,10 @@ export function AssetActions({ id, label, durationMonths, priorDepreciation, dep
 
   return (
     <div className="flex justify-end gap-0.5">
-      <button type="button" title="Modifier" aria-label={`Modifier ${label}`} onClick={() => setOpen(true)} className="rounded-card p-1.5 text-ink-3 hover:bg-canvas hover:text-ink">
+      <button type="button" title="Modifier" aria-label={`Modifier ${label}`} onClick={() => setOpen(true)} className="rounded-full p-1.5 text-ink-3 hover:bg-canvas hover:text-ink">
         <GearIcon size={15} />
       </button>
-      <button type="button" title="Supprimer" aria-label={`Supprimer ${label}`} onClick={remove} disabled={pending} className="rounded-card p-1.5 text-ink-3 hover:bg-negative-soft hover:text-negative">
+      <button type="button" title="Supprimer" aria-label={`Supprimer ${label}`} onClick={remove} disabled={pending} className="rounded-full p-1.5 text-ink-3 hover:bg-negative-soft hover:text-negative">
         <TrashIcon />
       </button>
       <Dialog open={open} onClose={() => setOpen(false)} title={label}>
