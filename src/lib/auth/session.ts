@@ -22,9 +22,10 @@ export function authConfig(env: Record<string, string | undefined> = process.env
     secret.length < 32 && "AUTH_SECRET",
     env.VERCEL_ENV === "production" && !env.DATABASE_URL && "DATABASE_URL",
   ].filter((item): item is string => Boolean(item));
-  const production = env.VERCEL_ENV === "production";
+  // Accès ouvert réservé à la démo en mémoire : une vraie base exige toujours la connexion.
+  const realData = env.VERCEL_ENV === "production" || Boolean(env.DATABASE_URL);
   let mode: AuthMode = "enforced";
-  if (missing.length > 0) mode = production ? "misconfigured" : "open";
+  if (missing.length > 0) mode = realData ? "misconfigured" : "open";
   return { mode, email, passwordHash, secret, missing };
 }
 

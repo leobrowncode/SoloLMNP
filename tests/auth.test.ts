@@ -41,9 +41,14 @@ describe("configuration", () => {
     expect(authConfig(full)).toMatchObject({ mode: "enforced", email: "leo@example.fr", missing: [] });
   });
 
-  it("ouvre l'accès hors production sans configuration", () => {
+  it("ouvre l'accès au seul mode démo, sans base", () => {
     expect(authConfig({ VERCEL_ENV: "preview" })).toMatchObject({ mode: "open" });
     expect(authConfig({})).toMatchObject({ mode: "open" });
+  });
+
+  it("bloque une base réelle sans connexion configurée, même en preview", () => {
+    expect(authConfig({ VERCEL_ENV: "preview", DATABASE_URL: "postgres://x" })).toMatchObject({ mode: "misconfigured", missing: ["AUTH_EMAIL", "AUTH_PASSWORD_HASH", "AUTH_SECRET"] });
+    expect(authConfig({ DATABASE_URL: "postgres://x", AUTH_EMAIL: "a@b.fr" }).mode).toBe("misconfigured");
   });
 
   it("bloque la production incomplète", () => {
