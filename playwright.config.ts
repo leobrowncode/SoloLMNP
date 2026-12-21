@@ -21,6 +21,6 @@ export default defineConfig({
     url: `http://127.0.0.1:${port}/api/health`,
     reuseExistingServer: false,
     timeout: 300_000,
-    env: { DATABASE_URL: "", DATABASE_URL_UNPOOLED: "", AUTH_EMAIL: "", AUTH_PASSWORD_HASH: "", AUTH_SECRET: "" },
+    env: { DATABASE_URL: "", DATABASE_URL_UNPOOLED: "", AUTH_EMAIL: "", AUTH_SECRET: "", GOOGLE_CLIENT_ID: "", GOOGLE_CLIENT_SECRET: "" },
   },
 });

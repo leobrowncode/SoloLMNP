@@ -4,10 +4,10 @@ Signaler confidentiellement une vulnérabilité au mainteneur du dépôt. SoloLM
 
 ## Accès
 
-- Un seul utilisateur : `AUTH_EMAIL`. Le mot de passe n'est stocké que sous forme d'empreinte scrypt (`AUTH_PASSWORD_HASH`, N = 16384, r = 8, p = 1, sel aléatoire de 16 octets), comparée en temps constant.
+- Un seul utilisateur : le compte Google `AUTH_EMAIL`. Aucun mot de passe n'est stocké par SoloLMNP.
+- Connexion OpenID Connect Google, flux code avec PKCE S256, `state` et `nonce` gardés dans un cookie signé de 10 minutes limité à `/api/auth/google`. Le jeton d'identité est reçu directement de Google en TLS ; `iss`, `aud`, `exp`, `nonce`, `email_verified` et l'adresse sont vérifiés.
 - La session est un cookie `httpOnly`, `secure` en production, `SameSite=Lax`, signé HMAC-SHA256 avec `AUTH_SECRET` (32 caractères au moins) et valable 30 jours. Changer `AUTH_SECRET` révoque toutes les sessions.
 - `src/proxy.ts` garde toutes les pages et les API. La lecture du dossier, chaque server action et chaque route d'export revérifient la session côté serveur (`requireUser`).
-- Un échec de connexion attend 400 ms et ne dit pas lequel des deux champs est faux.
 - Sans base, hors production, l'application sert un dossier de démonstration en mémoire, sans connexion, signalé par un bandeau. Dès que `DATABASE_URL` est défini, et toujours en production, une variable d'authentification manquante donne une erreur 503.
 
 ## Données

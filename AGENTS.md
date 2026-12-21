@@ -8,19 +8,19 @@
 ## Stack v2
 - Next.js 16 App Router, TypeScript strict, Tailwind v4, IBM Plex Sans/Mono (jamais Inter).
 - Drizzle ORM + Neon Postgres. Sans `DATABASE_URL` hors production : PGlite en mémoire, dossier démo.
-- Auth mono-utilisateur : `AUTH_EMAIL`, `AUTH_PASSWORD_HASH` (scrypt), `AUTH_SECRET`, cookie HMAC.
+- Auth : Google OIDC (PKCE) réservé à `AUTH_EMAIL`, `GOOGLE_CLIENT_ID/SECRET`, cookie HMAC `AUTH_SECRET`.
 - Montants en centimes entiers (`Cents`), arrondi au demi supérieur en BigInt.
 
 ## Commandes
 - `npm run dev` (démo), `npm run build`, `npm run lint`, `npm run typecheck`, `npm test`.
-- `npm run db:generate` (migration Drizzle), `npm run db:migrate`, `npm run auth:hash` (demande le mot de passe).
+- `npm run db:generate` (migration Drizzle), `npm run db:migrate`.
 - `npm run screenshots` : Playwright sur un build de production, captures dans `e2e/captures/`.
 - Vercel : `vercel.json` lance `npm run vercel-build` (migrations puis `next build`).
 
 ## Carte
 - `src/lib/engine/` : moteur fiscal pur (39 C, déficits, amortissements, écritures, liasse, FEC). Aucun import DB.
 - `src/lib/csv/` : import bancaire, `src/lib/db/` : schéma et client, `src/lib/demo/` : dossier Mérignac 2026.
-- `src/lib/auth/` : session et mot de passe. `src/proxy.ts` : garde des routes.
+- `src/lib/auth/` : session et flux Google. `src/proxy.ts` : garde des routes.
 - `src/app/(app)/` : écrans, `src/app/actions/` : server actions, `src/app/api/` : exports.
 - `golden/` : oracle Python v1 figé. `fiscal/` : sources des cases 2025. `drizzle/` : migrations SQL.
 - `tests/` : Vitest. `e2e/` : Playwright. `docs/ARCHITECTURE.md` : schémas Mermaid.
@@ -35,6 +35,6 @@
 
 ## Pièges connus
 - `next dev` réécrit AGENTS.md sauf `agentRules: false` et `experimental.agentUpgrade: false` dans `next.config.ts`.
-- Hash scrypt séparé par `:` : un `$` casse le dotenv-expand de Next.
+- Google exige une URI de redirection exacte : une preview Vercel non déclarée ne peut pas se connecter.
 - `<form action>` de React 19 vide les champs après l'action : passer par `submitAction`.
 - Cases 2026 = nomenclature 2025 (millésime non publié). FEC de référence en CR LF (`.gitattributes`).

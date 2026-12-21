@@ -36,22 +36,24 @@ Sans `DATABASE_URL`, l'application démarre sur une base PGlite en mémoire, cha
 | `npm run screenshots` | Playwright sur le build de production, captures dans `e2e/captures/` |
 | `npm run db:generate` | Nouvelle migration Drizzle après un changement de `src/lib/db/schema.ts` |
 | `npm run db:migrate` | Applique les migrations sur `DATABASE_URL_UNPOOLED` (ou `DATABASE_URL`) |
-| `npm run auth:hash` | Empreinte scrypt du mot de passe et `AUTH_SECRET` suggéré |
 
 ## Déployer sur Vercel
 
 1. Importer le dépôt dans Vercel (framework Next.js, `vercel.json` fixe l'installation et le build).
 2. Ajouter Neon depuis le Marketplace Vercel : `DATABASE_URL` et `DATABASE_URL_UNPOOLED` sont injectées.
-3. Lancer `npm run auth:hash` en local et renseigner les variables ci-dessous.
-4. Déployer. `npm run vercel-build` applique les migrations puis construit.
+3. Dans Google Cloud (API et services > Identifiants), créer un client OAuth de type "Application Web" avec l'URI de redirection `https://<domaine>/api/auth/google/callback`.
+4. Renseigner les variables ci-dessous puis déployer. `npm run vercel-build` applique les migrations puis construit.
 
 | Variable | Valeur |
 | --- | --- |
 | `DATABASE_URL` | URL Neon poolée |
 | `DATABASE_URL_UNPOOLED` | URL Neon directe, pour les migrations |
-| `AUTH_EMAIL` | Seule adresse autorisée |
-| `AUTH_PASSWORD_HASH` | Sortie de `npm run auth:hash`, format `scrypt:N:r:p:sel:empreinte` |
-| `AUTH_SECRET` | 32 caractères aléatoires au moins |
+| `AUTH_EMAIL` | Seul compte Google autorisé |
+| `AUTH_SECRET` | 32 caractères aléatoires au moins (`openssl rand -base64 32`) |
+| `GOOGLE_CLIENT_ID` | Identifiant du client OAuth Google |
+| `GOOGLE_CLIENT_SECRET` | Code secret du client OAuth Google |
+
+Google exige une URI de redirection exacte : une preview Vercel ne peut se connecter que si son domaine est ajouté au client OAuth.
 
 Dès qu'une base est branchée (preview comprise), et toujours en production, une variable d'authentification manquante bloque l'application (503) au lieu d'ouvrir le dossier. En preview sans base, le mode démo s'active avec un bandeau, sans connexion.
 
