@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { CopyValue } from "@/components/copy-value";
 import { AlertIcon, CrossIcon } from "@/components/icons";
-import { Card, CardHeader, cx, InfoTip, PageHeader } from "@/components/ui";
+import { Card, CardHeader, cx, InfoTip, PageHeader, pillItemClass, pillListClass } from "@/components/ui";
 import { describeAccounts, type FormId } from "@/lib/engine/liasse";
 import { formatEuros, formatWholeEuros, roundToEuro } from "@/lib/engine/money";
 import { requireComputed } from "@/lib/workspace";
@@ -46,12 +46,13 @@ export default async function LiassePage({ searchParams }: { searchParams: Promi
         </Card>
       ) : null}
 
-      <div className="mb-4 flex flex-wrap gap-1 rounded-card border border-line bg-card p-1">
+      <div className={cx(pillListClass(), "mb-5 w-fit")}>
         {TABS.map((tab) => (
           <Link
             key={tab.id}
             href={`/liasse?f=${tab.id}`}
-            className={cx("num rounded-[4px] px-3 py-1.5 text-sm transition-colors", active === tab.id ? "bg-accent-soft font-medium text-accent" : "text-ink-3 hover:text-ink")}
+            aria-current={active === tab.id ? "page" : undefined}
+            className={cx(pillItemClass(active === tab.id), "num")}
           >
             {tab.label}
           </Link>
@@ -76,13 +77,13 @@ export default async function LiassePage({ searchParams }: { searchParams: Promi
         />
         {sheet.sections.map((section) => (
           <div key={section.title} className="border-b border-line last:border-b-0">
-            <h3 className="bg-canvas px-5 py-2 text-xs font-medium text-ink-3">{section.title}</h3>
+            <h3 className="bg-[#f8f9fb] px-5 py-2 text-xs font-medium text-ink-3">{section.title}</h3>
             <table className="w-full text-sm">
               <tbody>
                 {section.rows.map((row) => (
                   <tr key={row.key} className={cx("border-t border-line first:border-t-0", row.total && "font-medium")}>
                     <td className="w-20 py-2 pl-5">
-                      {row.box ? <span className="num inline-block min-w-11 rounded-[4px] border border-line bg-canvas px-1.5 py-px text-center text-xs text-ink-2">{row.box}</span> : null}
+                      {row.box ? <span className="num inline-block min-w-11 rounded-full bg-canvas px-2 py-0.5 text-center text-xs text-ink-2">{row.box}</span> : null}
                     </td>
                     <td className="py-2 pr-3 text-ink-2">
                       <span className="inline-flex items-center gap-1.5">

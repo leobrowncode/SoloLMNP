@@ -6,7 +6,7 @@ import { addTransaction } from "@/app/actions/transactions";
 import { AccountSelect } from "@/components/account-select";
 import { Dialog, FormMessage, submitAction } from "@/components/dialog";
 import { PlusIcon } from "@/components/icons";
-import { Button, cx, Field } from "@/components/ui";
+import { Button, cx, Field, pillItemClass, pillListClass } from "@/components/ui";
 import { categorize } from "@/lib/csv/categorize";
 import { parseAmount } from "@/lib/engine/money";
 
@@ -42,9 +42,9 @@ export function AddTransaction({ start, end }: { start: string; end: string }) {
           const form = event.currentTarget;
           guess(String(new FormData(form).get("label") ?? ""), String(new FormData(form).get("amount") ?? ""));
         }}>
-          <div className="col-span-2 grid grid-cols-2 gap-1 rounded-card border border-line bg-canvas p-1" role="radiogroup" aria-label="Sens">
+          <div className={cx(pillListClass("canvas"), "col-span-2 grid grid-cols-2")} role="radiogroup" aria-label="Sens">
             {(["recette", "charge"] as const).map((value) => (
-              <label key={value} className={cx("cursor-pointer rounded-[4px] py-1.5 text-center text-sm", direction === value ? "bg-card font-medium text-ink shadow-[0_0_0_1px_var(--color-line)]" : "text-ink-3")}>
+              <label key={value} className={cx(pillItemClass(direction === value), "cursor-pointer")}>
                 <input type="radio" name="direction" value={value} checked={direction === value} onChange={() => setDirection(value)} className="sr-only" />
                 {value === "recette" ? "Encaissement" : "Décaissement"}
               </label>

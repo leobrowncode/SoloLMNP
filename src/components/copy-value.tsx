@@ -16,7 +16,7 @@ export function CopyValue({ value, label }: { value: string; label: string }) {
         setCopied(true);
         window.setTimeout(() => setCopied(false), 1200);
       }}
-      className={cx("rounded-card p-1.5 transition-colors", copied ? "text-positive" : "text-ink-4 hover:bg-canvas hover:text-ink")}
+      className={cx("rounded-full p-1.5 transition-colors", copied ? "text-positive" : "text-ink-4 hover:bg-canvas hover:text-ink")}
     >
       {copied ? <CheckIcon size={14} /> : <CopyIcon size={14} />}
     </button>

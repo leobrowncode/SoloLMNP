@@ -6,7 +6,7 @@
 - Aucun code copié d'OpenLMNP (AGPL) ni de LMNP.ai. Jamais de secret en dur.
 
 ## Stack v2
-- Next.js 16 App Router, TypeScript strict, Tailwind v4, IBM Plex Sans/Mono (jamais Inter).
+- Next.js 16 App Router, TypeScript strict, Tailwind v4, IBM Plex Sans/Mono (jamais Inter). Style doux d'OpenMetrics : cartes `shadow-soft` sans bordure, pastilles `pillItemClass`, action principale noire.
 - Drizzle ORM + Neon Postgres. Sans `DATABASE_URL` hors production : PGlite en mémoire, dossier démo.
 - Auth : Google OIDC (PKCE) réservé à `AUTH_EMAIL`, `GOOGLE_CLIENT_ID/SECRET`, cookie HMAC `AUTH_SECRET`.
 - Montants en centimes entiers (`Cents`), arrondi au demi supérieur en BigInt.
