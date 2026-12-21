@@ -10,6 +10,7 @@ const ITEMS = [
   { href: "/immobilisations", label: "Immobilisations" },
   { href: "/liasse", label: "Liasse" },
   { href: "/export", label: "Export" },
+  { href: "/parametres", label: "Paramètres" },
 ];
 
 export function Nav() {
