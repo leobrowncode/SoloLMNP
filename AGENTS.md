@@ -20,7 +20,7 @@
 ## Carte
 - `src/lib/engine/` : moteur fiscal pur (39 C, déficits, amortissements, écritures, liasse, FEC). Aucun import DB.
 - `src/lib/csv/` : import bancaire, `src/lib/db/` : schéma et client, `src/lib/demo/` : dossier Mérignac 2026.
-- `src/lib/auth/` : session et flux Google. `src/proxy.ts` : garde des routes.
+- `src/lib/auth/` : session et flux Google. `src/proxy.ts` : garde des routes. `src/lib/mcp/` : connecteur MCP `/api/mcp` et son OAuth.
 - `src/app/(app)/` : écrans, `src/app/actions/` : server actions, `src/app/api/` : exports.
 - `golden/` : oracle Python v1 figé. `fiscal/` : sources des cases 2025. `drizzle/` : migrations SQL.
 - `tests/` : Vitest. `e2e/` : Playwright. `docs/ARCHITECTURE.md` : schémas Mermaid.

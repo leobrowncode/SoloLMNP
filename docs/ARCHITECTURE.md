@@ -109,6 +109,25 @@ flowchart TD
 
 `computeYear` enchaîne ces étapes et rend un `YearResult` unique, utilisé par tous les écrans et exports. `nextYearInput` construit les reports de l'exercice suivant (soldes de clôture, stocks 39 C et déficits restants, cumuls d'amortissement).
 
+## Connecteur MCP
+
+```mermaid
+sequenceDiagram
+  participant C as Claude
+  participant S as SoloLMNP
+  participant G as Google
+  C->>S: POST /api/mcp sans jeton
+  S-->>C: 401, métadonnées .well-known
+  C->>S: POST /api/oauth/register (client public)
+  C->>S: GET /oauth/autoriser (PKCE)
+  S->>G: connexion si pas de session
+  S-->>C: code signé, après « Autoriser »
+  C->>S: POST /api/oauth/token
+  C->>S: POST /api/mcp, Bearer
+```
+
+`src/lib/mcp/oauth.ts` ne stocke rien : client, code et jetons sont des charges HMAC signées avec `AUTH_SECRET`, les jetons sont liés à l'URL de `/api/mcp`. `src/lib/mcp/tools.ts` lit le dossier par `loadWorkspace` et le moteur, et écrit avec les mêmes fonctions que les server actions (`src/lib/dossier.ts`). Chaque requête crée un serveur MCP sans session.
+
 ## Oracle
 
 Le moteur Python v1 a été retiré du dépôt. Ses sorties figées restent dans `golden/` : dossiers d'entrée, `expected.json` relu à la main et FEC de référence. `tests/golden.test.ts` rejoue chaque dossier dans le moteur TypeScript et compare au centime. `tests/integration.test.ts` vérifie que le dossier de démonstration chargé en base produit les mêmes chiffres 2026.

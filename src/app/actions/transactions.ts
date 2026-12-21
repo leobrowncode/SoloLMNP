@@ -3,6 +3,7 @@
 import { and, eq, inArray } from "drizzle-orm";
 import { z } from "zod";
 import { transactions } from "@/lib/db/schema";
+import { insideYear, splitTransactionIn } from "@/lib/dossier";
 import { isTransactionAccount } from "@/lib/engine/accounts";
 import { IGNORED_ACCOUNT } from "@/lib/engine/types";
 import { centsField, euros, formObject, isoDate, mutate, type ActionResult } from "./common";
@@ -21,10 +22,6 @@ const manual = z.object({
   note: z.string().trim().max(500).default(""),
   piece: z.string().trim().max(40).default(""),
 });
-
-function insideYear(date: string, start: string, end: string): string | null {
-  return date < start || date > end ? `La date doit être dans l'exercice (${start.slice(8)}/${start.slice(5, 7)} au ${end.slice(8)}/${end.slice(5, 7)}/${end.slice(0, 4)}).` : null;
-}
 
 export async function addTransaction(_: ActionResult | null, formData: FormData): Promise<ActionResult> {
   return mutate(async (db, workspace) => {
@@ -81,42 +78,7 @@ const split = z.object({
 
 /** Ventile une ligne bancaire (échéance de prêt, facture groupée) en plusieurs comptes. */
 export async function splitTransaction(value: z.input<typeof split>): Promise<ActionResult> {
-  return mutate(async (db, workspace) => {
-    const input = split.parse(value);
-    const [original] = await db
-      .select()
-      .from(transactions)
-      .where(and(eq(transactions.id, input.id), eq(transactions.fiscalYearId, workspace.year.id)));
-    if (!original) return { ok: false, error: "Transaction introuvable" };
-    const source = original.sourceAmount ?? original.amount;
-    const total = input.parts.reduce((acc, part) => acc + part.amount, 0);
-    if (original.groupId === null && total !== original.amount) return { ok: false, error: "La somme des lignes doit égaler le montant d'origine." };
-    if (input.parts.some((part) => part.amount === 0)) return { ok: false, error: "Ligne à zéro" };
-    const groupId = original.groupId ?? `V${original.id}`;
-    const siblings = original.groupId
-      ? await db.select().from(transactions).where(and(eq(transactions.groupId, original.groupId), eq(transactions.fiscalYearId, workspace.year.id)))
-      : [original];
-    if (original.groupId && total !== source) return { ok: false, error: "La somme des lignes doit égaler le montant d'origine." };
-    await db.transaction(async (tx) => {
-      await tx.delete(transactions).where(inArray(transactions.id, siblings.map((item) => item.id)));
-      await tx.insert(transactions).values(
-        input.parts.map((part) => ({
-          fiscalYearId: workspace.year.id,
-          date: original.date,
-          label: part.label,
-          amount: part.amount,
-          account: part.account,
-          note: original.note,
-          piece: original.piece,
-          source: "ventilation",
-          importId: original.importId,
-          groupId,
-          sourceAmount: source,
-        })),
-      );
-    });
-    return { ok: true, message: "Ligne ventilée" };
-  });
+  return mutate((db, workspace) => splitTransactionIn(db, workspace, split.parse(value)));
 }
 
 const imported = z.object({

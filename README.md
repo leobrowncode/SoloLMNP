@@ -15,7 +15,7 @@ Le périmètre est dans [SPEC.md](SPEC.md), l'architecture dans [docs/ARCHITECTU
 | Immobilisations | Ventilation par composants, plan d'amortissement au prorata des jours |
 | Liasse | 2031, 2033-A à 2033-D, aide 2042-C-PRO, cases à recopier |
 | Export | FEC et notice, liasse CSV, sauvegarde JSON, état de l'exercice |
-| Paramètres | Bien, SIRET, exercice, reports d'ouverture, règles de catégorisation |
+| Paramètres | Bien, SIRET, exercice, reports d'ouverture, règles de catégorisation, URL du connecteur Claude |
 
 ## Développer
 
@@ -56,6 +56,15 @@ Sans `DATABASE_URL`, l'application démarre sur une base PGlite en mémoire, cha
 Google exige une URI de redirection exacte : une preview Vercel ne peut se connecter que si son domaine est ajouté au client OAuth.
 
 Dès qu'une base est branchée (preview comprise), et toujours en production, une variable d'authentification manquante bloque l'application (503) au lieu d'ouvrir le dossier. En preview sans base, le mode démo s'active avec un bandeau, sans connexion.
+
+## Connecter Claude (MCP)
+
+`/api/mcp` est un serveur MCP (HTTP streamable). Claude peut y lire le dossier, calculer une situation à une date (par exemple le 30 juin), répondre sur l'amortissement et les charges à partir d'un guide de saisie LMNP, et enregistrer transactions et immobilisations après accord.
+
+- Claude (web ou Desktop) : Paramètres > Connecteurs > Ajouter un connecteur personnalisé, URL `https://<domaine>/api/mcp`, puis connexion Google et écran « Autoriser ».
+- Claude Code : `claude mcp add --transport http sololmnp https://<domaine>/api/mcp`, puis `/mcp` pour s'authentifier.
+
+L'OAuth (enregistrement dynamique, PKCE) réutilise la connexion Google : aucune variable de plus. Redirections acceptées : Claude et la boucle locale, plus les origines listées dans `MCP_REDIRECT_ORIGINS` (séparées par des virgules). Jeton d'accès d'une heure, rafraîchi 30 jours glissants ; changer `AUTH_SECRET` révoque tous les accès. Aucune écriture sur un exercice Déclaré. En mode démo, le point est ouvert sans jeton.
 
 ## Dossiers de référence
 

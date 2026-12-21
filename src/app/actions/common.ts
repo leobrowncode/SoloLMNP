@@ -3,11 +3,12 @@ import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { AuthError, requireUser } from "@/lib/auth/server";
 import { getDb, type Database } from "@/lib/db/client";
+import type { ActionResult } from "@/lib/dossier";
 import { isISODate } from "@/lib/engine/dates";
 import { parseAmount } from "@/lib/engine/money";
 import { getWorkspace, type Workspace } from "@/lib/workspace";
 
-export type ActionResult = { ok: true; message?: string } | { ok: false; error: string };
+export type { ActionResult } from "@/lib/dossier";
 
 export const isoDate = z.string().refine(isISODate, "Date invalide");
 export const centsField = z.number().int().safe();

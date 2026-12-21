@@ -17,6 +17,7 @@ Application web Next.js hébergée sur Vercel, base Neon Postgres, un seul utili
 5. Liasse : 2031, 2033-A, 2033-B, 2033-C, 2033-D et aide à la saisie 2042-C-PRO, chaque case reliée à ses comptes. Le millésime 2026 n'étant pas publié, les numéros de cases sont ceux de la liasse 2025, ce que signale une info-bulle.
 6. Export : FEC (18 zones, UTF-8, tabulation, numérotation continue et chronologique, chaque écriture équilibrée, nom `<SIREN>FEC<AAAAMMJJ>.txt`) avec sa notice descriptive et son empreinte SHA-256, liasse en CSV, sauvegarde JSON du dossier.
 7. Exercices : passage à l'exercice suivant avec reprise des reports. États Brouillon, Vérifié, Déclaré.
+8. Connecteur MCP pour Claude (`/api/mcp`, OAuth adossé à la connexion Google) : lecture du dossier, synthèse à une date donnée (situation intermédiaire), guide de saisie LMNP, saisie et catégorisation des transactions, ventilation, immobilisations avec simulation du plan d'amortissement. Aucune écriture sur un exercice Déclaré.
 
 ## Hors v2
 

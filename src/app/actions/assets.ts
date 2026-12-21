@@ -3,29 +3,11 @@
 import { and, eq } from "drizzle-orm";
 import { z } from "zod";
 import { assets } from "@/lib/db/schema";
+import { assetSlug, uniqueKey } from "@/lib/dossier";
 import { CATEGORY_DEFAULTS, CATEGORY_ORDER, ventilate, type AssetCategory } from "@/lib/engine/components";
 import { centsField, euros, formObject, isoDate, mutate, optionalEuros, type ActionResult } from "./common";
 
 const category = z.enum(CATEGORY_ORDER as [AssetCategory, ...AssetCategory[]]);
-
-function slug(value: string): string {
-  return (
-    value
-      .normalize("NFD")
-      .replace(/[\u0300-\u036f]/g, "")
-      .toLowerCase()
-      .replace(/[^a-z0-9]+/g, "_")
-      .replace(/^_+|_+$/g, "")
-      .slice(0, 24) || "immo"
-  );
-}
-
-function uniqueKey(base: string, taken: Set<string>): string {
-  let key = base;
-  for (let index = 2; taken.has(key); index += 1) key = `${base}_${index}`;
-  taken.add(key);
-  return key;
-}
 
 const single = z.object({
   label: z.string().trim().min(1, "Libellé obligatoire").max(120),
@@ -48,7 +30,7 @@ export async function addAsset(_: ActionResult | null, formData: FormData): Prom
     const taken = new Set(workspace.assets.map((item) => item.key));
     await db.insert(assets).values({
       propertyId: workspace.property.id,
-      key: uniqueKey(slug(input.label), taken),
+      key: uniqueKey(assetSlug(input.label), taken),
       label: input.label,
       groupLabel: input.groupLabel,
       category: input.category,
