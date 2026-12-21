@@ -10,6 +10,8 @@ const securityHeaders = [
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
+  agentRules: false,
+  experimental: { agentUpgrade: false },
   poweredByHeader: false,
   serverExternalPackages: ["@electric-sql/pglite"],
   outputFileTracingIncludes: {
