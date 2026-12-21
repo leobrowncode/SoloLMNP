@@ -1,0 +1,31 @@
+nom: Colocation Merignac
+siret: "91234567500009"
+debut_activite: 2024-09-01
+millesime: "2026"
+regime: lmnp
+statut: brouillon
+relu_notice: false
+bien:
+  nom: Colocation Merignac
+  date_acquisition: 2024-09-01
+  date_mise_en_service: 2024-09-01
+  terrain_centimes: 4020000
+  batiment_centimes: 22780000
+  frais_centimes: 1960000
+  mobilier_centimes: 980000
+  mobilier_duree_mois: 84
+  ventilation: composants
+emprunt:
+  capital_centimes: 25000000
+  date: 2024-09-01
+apport_centimes: 6000000
+exercices:
+  - debut: 2024-09-01
+    fin: 2024-12-31
+    mouvements: mouvements-2024.csv
+  - debut: 2025-01-01
+    fin: 2025-12-31
+    mouvements: mouvements-2025.csv
+  - debut: 2026-01-01
+    fin: 2026-12-31
+    mouvements: mouvements-2026.csv
