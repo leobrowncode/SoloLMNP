@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { logout } from "@/app/actions/auth";
-import { GearIcon, LogoutIcon } from "@/components/icons";
+import { LogoutIcon } from "@/components/icons";
 import { Nav } from "@/components/nav";
 import { Badge, InfoTip } from "@/components/ui";
 import { YearSwitcher } from "@/components/year-switcher";
@@ -42,9 +42,6 @@ export default async function AppLayout({ children }: { children: React.ReactNod
                 <Badge tone={STATUS_TONE[workspace.year.status as keyof typeof STATUS_TONE] ?? "neutral"}>{STATUS_LABELS[workspace.year.status]}</Badge>
               </>
             ) : null}
-            <Link href="/parametres" aria-label="Paramètres du bien et de l'exercice" title="Paramètres" className="rounded-card p-1.5 text-ink-3 hover:bg-canvas hover:text-ink">
-              <GearIcon size={17} />
-            </Link>
             {auth.mode === "enforced" ? (
               <form action={logout}>
                 <button type="submit" aria-label="Se déconnecter" title="Se déconnecter" className="rounded-card p-1.5 text-ink-3 hover:bg-canvas hover:text-ink">
