@@ -31,3 +31,6 @@ Thumbs.db
 .idea/
 .vscode/
 *.log
+
+# Captures Playwright
+e2e/captures/

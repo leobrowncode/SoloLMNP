@@ -18,4 +18,13 @@ jobs:
       - run: npm run lint
       - run: npm run typecheck
       - run: npm test
-      - run: npm run build
+      - run: npx playwright install --with-deps chromium
+      - run: npm run screenshots
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: captures
+          path: |
+            e2e/captures/
+            test-results/
+          if-no-files-found: ignore
