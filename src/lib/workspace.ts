@@ -3,6 +3,7 @@ import { asc, desc, eq } from "drizzle-orm";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { cache } from "react";
+import { AuthError, requireUser } from "@/lib/auth/server";
 import type { CategoryRule } from "@/lib/csv/categorize";
 import { getDb, type Database } from "@/lib/db/client";
 import {
@@ -65,6 +66,12 @@ export async function loadWorkspace(db: Database, wanted?: number): Promise<Work
 }
 
 export const getWorkspace = cache(async (): Promise<Workspace | null> => {
+  try {
+    await requireUser();
+  } catch (error) {
+    if (error instanceof AuthError) redirect("/connexion");
+    throw error;
+  }
   const wanted = Number((await cookies()).get(YEAR_COOKIE)?.value);
   return loadWorkspace(await getDb(), wanted);
 });
