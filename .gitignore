@@ -1,53 +1,33 @@
+# Dépendances et sorties de build
+node_modules/
+.next/
+out/
+coverage/
+*.tsbuildinfo
+next-env.d.ts
+
+# Tests et captures
+test-results/
+playwright-report/
+/blob-report/
+
+# Secrets
 .env
 .env.*
 !.env.example
-__pycache__/
-*.py[cod]
-.pytest_cache/
-.pytest-tmp/
-.mypy_cache/
-.ruff_cache/
-.venv/
-venv/
-*.egg-info/
-node_modules/
-dist/
-build/
-coverage/
-htmlcov/
-.coverage
-.coverage.*
-*.tsbuildinfo
-*.sqlite*
-*.db
-*.db-*
-data/**
-!data/.gitkeep
-!data/documents/
-!data/documents/.gitkeep
-*.fec
-*FEC*.txt
-*.pdf
+
+# Données personnelles : relevés et exports hors du dépôt
 *.csv
+*FEC*.txt
 *.ofx
 *.qif
-*.zip
-*.tar
-*.tar.gz
-*.bak
-*.pem
-*.key
-exports/
-sorties/
-backups/
-work/
-test-results/
-playwright-report/
+!golden/**/*.csv
+!public/exemples/*.csv
+
+# Outils
+.vercel/
 .DS_Store
 Thumbs.db
 .idea/
 .vscode/
-.vercel/
-# Keep archived DGFiP forms versioned with their fingerprints.
-!fiscal/**/sources/official/
-!fiscal/**/sources/official/*.pdf
+*.log
