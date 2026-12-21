@@ -4,7 +4,7 @@ import { useActionState, useState } from "react";
 import type { ActionResult } from "@/app/actions/common";
 import { addTransaction } from "@/app/actions/transactions";
 import { AccountSelect } from "@/components/account-select";
-import { Dialog, FormMessage } from "@/components/dialog";
+import { Dialog, FormMessage, submitAction } from "@/components/dialog";
 import { PlusIcon } from "@/components/icons";
 import { Button, cx, Field } from "@/components/ui";
 import { categorize } from "@/lib/csv/categorize";
@@ -38,7 +38,7 @@ export function AddTransaction({ start, end }: { start: string; end: string }) {
         <PlusIcon /> Ajouter
       </Button>
       <Dialog open={open} onClose={() => setOpen(false)} title="Nouvelle transaction">
-        <form action={action} className="grid grid-cols-2 gap-4" onChange={(event) => {
+        <form onSubmit={submitAction(action)} className="grid grid-cols-2 gap-4" onChange={(event) => {
           const form = event.currentTarget;
           guess(String(new FormData(form).get("label") ?? ""), String(new FormData(form).get("amount") ?? ""));
         }}>

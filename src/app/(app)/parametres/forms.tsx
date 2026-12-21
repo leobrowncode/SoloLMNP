@@ -1,10 +1,10 @@
 "use client";
 
-import { useActionState, useState, useTransition } from "react";
+import { useActionState, useRef, useState, useTransition } from "react";
 import type { ActionResult } from "@/app/actions/common";
 import { addRule, deleteRule, openNextYear, saveCarries, saveProperty, saveYear } from "@/app/actions/settings";
 import { AccountSelect } from "@/components/account-select";
-import { FormMessage } from "@/components/dialog";
+import { FormMessage, submitAction } from "@/components/dialog";
 import { PlusIcon, TrashIcon } from "@/components/icons";
 import { Button, Field } from "@/components/ui";
 import { accountLabel } from "@/lib/engine/accounts";
@@ -31,7 +31,7 @@ export function PropertyForm({ property }: { property: { name: string; address: 
   const [siret, setSiret] = useState(property.siret);
   const siren = siret.replace(/\s/g, "").slice(0, 9);
   return (
-    <form action={action} className="grid gap-4 p-5 sm:grid-cols-2">
+    <form onSubmit={submitAction(action)} className="grid gap-4 p-5 sm:grid-cols-2">
       <Field label="Nom du bien" className="sm:col-span-2">
         <input name="name" defaultValue={property.name} required className="field" />
       </Field>
@@ -62,7 +62,7 @@ export function PropertyForm({ property }: { property: { name: string; address: 
 export function YearForm({ year }: { year: { startDate: string; endDate: string; openingBank: number; openingLoan: number; openingDeposits: number } }) {
   const [state, action, pending] = useActionState(saveYear, null);
   return (
-    <form action={action} className="grid gap-4 p-5 sm:grid-cols-3">
+    <form onSubmit={submitAction(action)} className="grid gap-4 p-5 sm:grid-cols-3">
       <Field label="Début">
         <input name="startDate" type="date" defaultValue={year.startDate} required className="field num" />
       </Field>
@@ -140,7 +140,12 @@ export function CarryEditor({ kind, items, year }: { kind: "amortissement" | "de
 const DIRECTIONS = { in: "Encaissement", out: "Décaissement", any: "Les deux" } as const;
 
 export function RulesEditor({ rules }: { rules: { id: number; pattern: string; account: string; direction: string }[] }) {
-  const [state, action, pending] = useActionState(addRule, null);
+  const form = useRef<HTMLFormElement>(null);
+  const [state, action, pending] = useActionState(async (previous: ActionResult | null, formData: FormData) => {
+    const result = await addRule(previous, formData);
+    if (result.ok) form.current?.reset();
+    return result;
+  }, null);
   const [, start] = useTransition();
   return (
     <div>
@@ -160,7 +165,7 @@ export function RulesEditor({ rules }: { rules: { id: number; pattern: string; a
           ))}
         </ul>
       ) : null}
-      <form action={action} className="grid gap-3 p-5 sm:grid-cols-[1fr_16rem_9rem_auto] sm:items-end">
+      <form ref={form} onSubmit={submitAction(action)} className="grid gap-3 p-5 sm:grid-cols-[1fr_16rem_9rem_auto] sm:items-end">
         <Field label="Libellé contient">
           <input name="pattern" required minLength={2} maxLength={80} placeholder="lavomatic" className="field" />
         </Field>

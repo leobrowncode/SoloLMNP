@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, type ReactNode } from "react";
+import { startTransition, useEffect, useRef, type FormEvent, type ReactNode } from "react";
 import { CrossIcon } from "./icons";
 import { cx, InfoTip } from "./ui";
 
@@ -37,6 +37,15 @@ export function Dialog({ open, onClose, title, info, children, wide }: { open: b
       ) : null}
     </dialog>
   );
+}
+
+/** Unlike `<form action>`, keeps what the user typed when the server rejects the input. */
+export function submitAction(dispatch: (formData: FormData) => void) {
+  return (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    const formData = new FormData(event.currentTarget, (event.nativeEvent as SubmitEvent).submitter);
+    startTransition(() => dispatch(formData));
+  };
 }
 
 export function FormMessage({ state }: { state: { ok: boolean; error?: string; message?: string } | null }) {

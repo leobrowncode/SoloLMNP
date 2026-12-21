@@ -2,7 +2,7 @@
 
 import { useActionState, useState } from "react";
 import { addAsset } from "@/app/actions/assets";
-import { Dialog, FormMessage } from "@/components/dialog";
+import { Dialog, FormMessage, submitAction } from "@/components/dialog";
 import { PlusIcon } from "@/components/icons";
 import { Button, Field } from "@/components/ui";
 import { CATEGORY_DEFAULTS, CATEGORY_LABELS, CATEGORY_ORDER, type AssetCategory } from "@/lib/engine/components";
@@ -24,7 +24,7 @@ export function AddAsset({ defaultDate }: { defaultDate: string }) {
         <PlusIcon /> Ajouter
       </Button>
       <Dialog open={open} onClose={() => setOpen(false)} title="Nouvelle immobilisation" info="Achat isolé : lave-linge, literie, travaux d'amélioration. Un bien dont la valeur unitaire ne dépasse pas 500 EUR HT peut être passé directement en charge (606300) plutôt qu'immobilisé.">
-        <form action={action} className="grid grid-cols-2 gap-4">
+        <form onSubmit={submitAction(action)} className="grid grid-cols-2 gap-4">
           <Field label="Libellé" className="col-span-2">
             <input name="label" required maxLength={120} className="field" />
           </Field>

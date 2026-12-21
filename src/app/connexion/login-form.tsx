@@ -11,7 +11,16 @@ export function LoginForm({ next }: { next: string }) {
       <form action={action} className="space-y-4">
         <input type="hidden" name="suite" value={next} />
         <Field label="E-mail">
-          <input name="email" type="email" autoComplete="username" required autoFocus className="field" />
+          <input
+            key={state?.email}
+            name="email"
+            type="email"
+            autoComplete="username"
+            required
+            autoFocus
+            defaultValue={state?.email}
+            className="field"
+          />
         </Field>
         <Field label="Mot de passe">
           <input name="password" type="password" autoComplete="current-password" required className="field" />

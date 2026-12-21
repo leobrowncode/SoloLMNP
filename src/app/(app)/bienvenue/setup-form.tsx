@@ -2,13 +2,13 @@
 
 import { useActionState } from "react";
 import { createWorkspace } from "@/app/actions/settings";
-import { FormMessage } from "@/components/dialog";
+import { FormMessage, submitAction } from "@/components/dialog";
 import { Button, Field } from "@/components/ui";
 
 export function SetupForm({ defaultYear }: { defaultYear: number }) {
   const [state, action, pending] = useActionState(createWorkspace, null);
   return (
-    <form action={action} className="grid gap-4 p-5 sm:grid-cols-2">
+    <form onSubmit={submitAction(action)} className="grid gap-4 p-5 sm:grid-cols-2">
       <Field label="Nom du bien" className="sm:col-span-2">
         <input name="name" required className="field" />
       </Field>
