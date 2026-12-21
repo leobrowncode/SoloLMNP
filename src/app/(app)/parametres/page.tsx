@@ -1,7 +1,10 @@
 import { asc } from "drizzle-orm";
+import { CopyValue } from "@/components/copy-value";
 import { Card, CardHeader, PageHeader } from "@/components/ui";
 import { getDb } from "@/lib/db/client";
 import { categoryRules } from "@/lib/db/schema";
+import { resourceUrl } from "@/lib/mcp/oauth";
+import { requestOrigin } from "@/lib/mcp/origin";
 import { requireComputed } from "@/lib/workspace";
 import { CarryEditor, NextYearButton, PropertyForm, RulesEditor, YearForm } from "./forms";
 
@@ -13,6 +16,7 @@ export default async function SettingsPage() {
   const { year } = workspace;
   const carries = (kind: string) => workspace.carries.filter((item) => item.kind === kind).map((item) => ({ originYear: item.originYear, amount: item.amount }));
   const latest = workspace.years[0]!.id === year.id;
+  const connector = resourceUrl(await requestOrigin());
 
   return (
     <div className="space-y-4">
@@ -44,6 +48,17 @@ export default async function SettingsPage() {
           <CarryEditor key={`d-${year.id}`} kind="deficit" items={carries("deficit")} year={year.year} />
         </Card>
       </div>
+
+      <Card>
+        <CardHeader
+          title="Connecteur Claude (MCP)"
+          info="Dans Claude : Paramètres, Connecteurs, Ajouter un connecteur personnalisé, coller cette URL puis se connecter avec Google. Claude peut alors lire le dossier, répondre sur l'amortissement et les charges, et saisir transactions et immobilisations après accord. Claude Code : claude mcp add --transport http sololmnp suivi de l'URL."
+        />
+        <div className="flex items-center gap-2 px-5 py-3">
+          <code className="num min-w-0 flex-1 truncate text-sm text-ink-2">{connector}</code>
+          <CopyValue value={connector} label="l'URL du connecteur" />
+        </div>
+      </Card>
 
       <Card>
         <CardHeader title="Règles de catégorisation" info="Appliquées à l'import avant les règles par défaut : un libellé bancaire contenant le motif (sans tenir compte des accents ni de la casse) reçoit le compte choisi." />
