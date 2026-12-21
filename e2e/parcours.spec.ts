@@ -11,23 +11,37 @@ function overlay() {
     key.style.cssText =
       "position:fixed;right:24px;bottom:24px;padding:6px 12px;border-radius:6px;background:#161a23;color:#fff;font:500 14px 'IBM Plex Mono',monospace;pointer-events:none;z-index:2147483647;opacity:0;transition:opacity .15s";
     document.body.append(cursor, key);
-    window.addEventListener("mousemove", (event) => {
-      cursor.style.left = `${event.clientX}px`;
-      cursor.style.top = `${event.clientY}px`;
-    }, true);
+    // Une navigation complète recharge la page : position et dernière touche passent par sessionStorage.
+    const move = (x: number, y: number) => {
+      cursor.style.left = `${x}px`;
+      cursor.style.top = `${y}px`;
+      sessionStorage.setItem("overlay-cursor", JSON.stringify([x, y]));
+    };
+    const [x, y] = JSON.parse(sessionStorage.getItem("overlay-cursor") ?? "[-40,-40]") as [number, number];
+    move(x, y);
+    window.addEventListener("mousemove", (event) => move(event.clientX, event.clientY), true);
     window.addEventListener("mousedown", () => (cursor.style.transform = "scale(.7)"), true);
     window.addEventListener("mouseup", () => (cursor.style.transform = ""), true);
-    const names: Record<string, string> = { Enter: "↵ Entrée", Escape: "Échap", Tab: "⇥ Tab" };
     let timer = 0;
+    const show = (name: string, at: number) => {
+      const left = 1000 - (Date.now() - at);
+      if (left <= 0) return;
+      key.textContent = name;
+      key.style.opacity = "1";
+      clearTimeout(timer);
+      timer = window.setTimeout(() => (key.style.opacity = "0"), left);
+    };
+    const last = JSON.parse(sessionStorage.getItem("overlay-key") ?? "null") as { name: string; at: number } | null;
+    if (last) show(last.name, last.at);
+    const names: Record<string, string> = { Enter: "↵ Entrée", Escape: "Échap", Tab: "⇥ Tab" };
     window.addEventListener("keydown", (event) => {
       const target = event.target as HTMLInputElement | null;
       if (target?.type === "password") return;
       const name = names[event.key] ?? (event.ctrlKey || event.metaKey ? `${event.metaKey ? "⌘" : "Ctrl"} ${event.key.toUpperCase()}` : null);
       if (!name) return;
-      key.textContent = name;
-      key.style.opacity = "1";
-      clearTimeout(timer);
-      timer = window.setTimeout(() => (key.style.opacity = "0"), 1000);
+      const at = Date.now();
+      sessionStorage.setItem("overlay-key", JSON.stringify({ name, at }));
+      show(name, at);
     }, true);
   };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", install);
