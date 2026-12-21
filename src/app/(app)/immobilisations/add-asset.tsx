@@ -23,7 +23,7 @@ export function AddAsset({ defaultDate }: { defaultDate: string }) {
       <Button onClick={() => setOpen(true)}>
         <PlusIcon /> Ajouter
       </Button>
-      <Dialog open={open} onClose={() => setOpen(false)} title="Nouvelle immobilisation" info="Achat isolé : lave-linge, literie, travaux d'amélioration. Un bien dont la valeur unitaire ne dépasse pas 500 EUR HT peut être passé directement en charge (606300) plutôt qu'immobilisé.">
+      <Dialog open={open} onClose={() => setOpen(false)} title="Nouvelle immobilisation" info="Achat isolé : lave-linge, literie, travaux d'amélioration. Un bien dont la valeur unitaire ne dépasse pas 500 € HT peut être passé directement en charge (606300) plutôt qu'immobilisé.">
         <form onSubmit={submitAction(action)} className="grid grid-cols-2 gap-4">
           <Field label="Libellé" className="col-span-2">
             <input name="label" required maxLength={120} className="field" />

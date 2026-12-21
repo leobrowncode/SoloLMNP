@@ -281,9 +281,9 @@ function collectControls(context: ControlContext): Control[] {
     out.push({ code: "EMPRUNT", severity: "warning", title: "Aucun remboursement de capital saisi", detail: "Ventiler les échéances d'emprunt : capital (164), intérêts (661), assurance (616)." });
   }
   if (context.revenue > LMP_THRESHOLD) {
-    out.push({ code: "SEUIL_LMP", severity: "warning", title: "Recettes au-dessus de 23 000 EUR", detail: "Statut LMP si les recettes dépassent aussi les autres revenus d'activité du foyer." });
+    out.push({ code: "SEUIL_LMP", severity: "warning", title: "Recettes au-dessus de 23 000 €", detail: "Statut LMP si les recettes dépassent aussi les autres revenus d'activité du foyer." });
   } else {
-    out.push({ code: "SEUIL_LMP", severity: "ok", title: "Recettes sous le seuil LMP de 23 000 EUR" });
+    out.push({ code: "SEUIL_LMP", severity: "ok", title: "Recettes sous le seuil LMP de 23 000 €" });
   }
   for (const stock of context.taxLossStocksClosing) {
     if (lossLastYear(stock.originYear) === input.year) {

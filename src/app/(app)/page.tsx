@@ -149,7 +149,7 @@ export default async function DashboardPage() {
 
       <div className="grid gap-4 lg:grid-cols-3">
         <Card>
-          <CardHeader title="Seuil LMP" info="Le statut de loueur meublé professionnel s'applique si les recettes annuelles dépassent 23 000 EUR et excèdent les autres revenus d'activité du foyer. Les deux conditions sont cumulatives (CGI art. 155, IV)." />
+          <CardHeader title="Seuil LMP" info="Le statut de loueur meublé professionnel s'applique si les recettes annuelles dépassent 23 000 € et excèdent les autres revenus d'activité du foyer. Les deux conditions sont cumulatives (CGI art. 155, IV)." />
           <div className="px-5 py-4">
             <div className="flex items-baseline justify-between text-sm">
               <Amount value={result.revenue} className="text-base font-medium text-ink" />
